@@ -18,9 +18,9 @@ Clone the private repo straight into your agent's skills folder:
 
 | Agent | Command |
 |---|---|
-| Claude Code | `git clone <repo-url> ~/.claude/skills/uca-blog-writer` |
-| Hermes | `git clone <repo-url> "%LOCALAPPDATA%\hermes\skills\content\uca-blog-writer"` |
-| Codex / other SKILL.md agents | `git clone <repo-url> ~/.agents/skills/uca-blog-writer` |
+| Claude Code | `git clone https://github.com/JoshuaWee-alt/uca-blog-writer.git ~/.claude/skills/uca-blog-writer` |
+| Hermes | `git clone https://github.com/JoshuaWee-alt/uca-blog-writer.git "%LOCALAPPDATA%\hermes\skills\content\uca-blog-writer"` |
+| Codex / other SKILL.md agents | `git clone https://github.com/JoshuaWee-alt/uca-blog-writer.git ~/.agents/skills/uca-blog-writer` |
 
 Using several agents? Clone once and link the folder into the others (Windows: `mklink /J <link> <folder>`).
 
