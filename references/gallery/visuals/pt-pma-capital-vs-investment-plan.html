@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="{{SKILL}}/templates/viz-house.css">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .card{padding:14px 16px}
+.two .fig{font-size:30px;margin-top:4px;line-height:1.1}
+.two .sub{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.two .card.k{border-top:4px solid var(--green)} .two .card.p{border-top:4px solid var(--blue)}
+.mx{display:grid;grid-template-columns:150px 1fr 1fr;gap:8px;align-items:stretch}
+.mx .ch{font-family:'Poppins';font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);text-align:center;padding-bottom:2px}
+.mx .rh{display:flex;align-items:center;font-family:'Poppins';font-weight:600;font-size:13.5px;color:var(--navy)}
+.mx .cell{padding:10px 12px;text-align:center}
+.mx .cell .fig{font-size:20px;color:var(--blue)}
+.mx .cell.off{border:1.5px dashed var(--rule);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12.5px}
+.band.tot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.band.tot .fig{color:#fff;font-size:24px}
+.tl{grid-template-columns:repeat(3,1fr);gap:10px}.tl::before{right:calc((100% - 20px)/3 - 17px)}
+.tl .h{margin-top:8px}
+.tl p{font-size:12.5px;margin-top:2px}
+.ok{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.no{background:#fff;border:1px solid var(--rule)}
+</style></head><body><div class="c">
+<div class="hd"><div class="logo"><img src="{{SKILL}}/assets/uca-logo-horizontal.png" alt="United Consulting"><i></i></div><div class="ctx">PT PMA Requirements<br>Indonesia · 2026</div></div>
+<div class="sec"><div class="eb">Minimum capital</div><div class="ttl">Two Numbers, Counted <em>Differently</em></div>
+<div class="lead">One is cash in the bank for the whole company. The other is a plan, set for each business code at each location.</div></div>
+<div class="sec"><div class="eb">The two thresholds</div>
+<div class="two">
+<div class="card k"><div class="cap">Paid-up capital</div><div class="fig">IDR 2.5BN</div><div class="sub">About US$150,000, once per company</div>
+<ul class="b g"><li>Deposited within 90 days of incorporation</li><li>Locked for 12 months from the deposit</li><li>Cut from IDR 10BN on 2 October 2025</li></ul></div>
+<div class="card p"><div class="cap">Investment plan</div><div class="fig">IDR 10BN+</div><div class="sub">Per KBLI code, per project location</div>
+<ul class="b"><li>A commitment realised over time</li><li>Reported every quarter in the LKPM</li><li>Excludes land and buildings</li></ul></div>
+</div></div>
+<div class="sec"><div class="eb">Worked example: one company, three plans</div>
+<div class="mx">
+<div></div><div class="ch">Jakarta office</div><div class="ch">Surabaya office</div>
+<div class="rh">Software Development</div><div class="card cell"><div class="cap">Plan 1</div><div class="fig">IDR 10BN+</div></div><div class="card cell"><div class="cap">Plan 2</div><div class="fig">IDR 10BN+</div></div>
+<div class="rh">IT Consulting</div><div class="cell off">Not run here, no plan</div><div class="card cell"><div class="cap">Plan 3</div><div class="fig">IDR 10BN+</div></div>
+</div>
+<div class="band tot"><div><b>Total Investment Plan</b><br>Paid-up capital still stays at IDR 2.5BN</div><div class="fig">IDR 30BN+</div></div></div>
+<div class="sec"><div class="eb">The 12-month lock-up</div>
+<div class="steps tl">
+<div><div class="dot">1</div><div class="h">January</div><p>Company incorporated. The clock has not started yet.</p></div>
+<div><div class="dot b">2</div><div class="h">March</div><p>Capital lands in the Indonesian account. Lock-up starts.</p></div>
+<div><div class="dot g">3</div><div class="h">March, Next Year</div><p>Funds free to withdraw.</p></div>
+</div>
+<div class="ok"><div class="note"><b>Allowed earlier, if declared:</b> asset purchases, renovation, staff benefits and supplies.</div><div class="note no"><b>Not allowed:</b> moving the money to a shareholder’s personal account.</div></div>
+<div class="src">Source: BKPM Regulation No. 5 of 2025. Figures in Indonesian rupiah; the US dollar figure is approximate.</div></div>
+</div></body></html>

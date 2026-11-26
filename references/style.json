@@ -1,0 +1,389 @@
+{
+  "name": "UCA Blog Writing Style",
+  "version": "1.2.0",
+  "last_updated": "2026-11-20",
+  "owner": "The editor (rules); agents maintain the file",
+  "applies_to": "Every blog post on unitedconsulting.asia: evergreen guides (Service Pillar programme, standalone guides), legal and regulatory explainers, and the Monday News (Week in Review). Not for service pages, memes or social captions.",
+  "how_to_use": [
+    "Read this whole file before drafting or revising any UCA blog. It is the source of truth for wording, structure and on-page format.",
+    "`core` applies to every post. Then apply the block for the post type under `post_types`; a post-type rule overrides `core` where they differ.",
+    "Research, source selection, the competitor blocklist, visuals (see also `core.diagrams`), the lint battery and publishing live in the Blogs Playbook `references/playbook.md`. This file does not repeat them.",
+    "When a rule here conflicts with an older skill line (UCABlog, uca-blog-revision, uca-blog, uca-monday-news, uca-blog-writer), this file wins on writing and markup; the uca-blog-writer skill wins on how a post gets onto the site. The editor's direct instruction in the session beats both.",
+    "Examples are quoted from published UCA posts. Imitate the move, never copy the sentence.",
+    "For a whole post to imitate, read the skill's references/model-post.md (one complete AI-series post with the moves to copy and its known flaws) once before drafting."
+  ],
+  "source_corpus": {
+    "basis": "Posts published after 12 Sep 2026. Later posts sit closer to the target style (17 Nov 2026).",
+    "language_and_length_model": "The AI series (10 posts, Nov 2026): AI for Business in Vietnam, How to Use AI in Your Business, AI Workflow Automation for SMEs, How to Use AI at Work in 2027, Local AI vs Cloud AI, AI Agents for Business, AI in Finance and Accounting, AI in Customer Service, How to Measure AI ROI, Is Your Data Ready for AI.",
+    "engagement_models": [
+      "Vietnam's New Work Permit Rulebook (Decree 393/2026): answer-first opening, the question named outright.",
+      "Vietnam's New Licensing Rulebook (Decree 342/2026): instrument, dates and who it hits in the first paragraph.",
+      "CPC vs VSIC Codes in Vietnam: curiosity hook plus stakes in the title.",
+      "Appendix IV Is Not a Foreign-Investor List: plain analogy and experience lines.",
+      "Finding the Right Leaders in Vietnam: thesis-first opening, bolded key figures, honest trade-offs.",
+      "Vietnam Business News: Week in Review editions (26 Oct to 16 Nov 2026): every story ends on its so-what."
+    ],
+    "known_weakness_of_the_language_model": "The AI posts hook well in the first lines but can flatten into explainer lists after that, and they hold the direct answer back until the TL;DR. Keep their language and length, and add the engagement rules in `core.engagement` (17 Nov 2026).",
+    "anti_examples": "Untouched pre-Sep 2026 posts, for example DIY Accounting in Vietnam (Aug 2025): salesy openers ('Discover why...'), abstract claims ('a strategic business function'), 'Final Thoughts', 'Making the Smart Choice', en and em dashes. Rewritten older posts such as the Chief Accountant guide already follow the new style."
+  },
+  "core": {
+    "reader": {
+      "who": "Foreign SME owners, entrepreneurs, country managers and investors with a Vietnam problem: setting up, hiring, staying compliant, or deciding whether a tool or investment is worth it. Often running a business on a budget.",
+      "state_of_mind": "Cautious, time-poor, allergic to fluff. They know their own business but little about Vietnamese law, tax or the tool in question. Assume they are here to learn.",
+      "what_every_post_must_deliver": "What this means for you, and what to do next."
+    },
+    "voice": {
+      "summary": "An experienced person explaining a Vietnam business problem across the table. Plain English, calm, practical, decisive where the standard is ours, careful where the source is careful. Educative without reading like a manual. Never salesy, never lawyer-speak, never a textbook.",
+      "rules": [
+        "Understandable on first glance: no big words, and no concepts the reader is expected to know already. The supervisor's high-school benchmark is a signal, not a gate.",
+        "One idea per sentence. Short sentences win. Mix in a longer sentence when it carries a cause and its effect.",
+        "Concrete beats abstract. Name real tasks, real numbers and real situations ('a two-person office team that spends Friday afternoons building the weekly report') instead of claims ('AI boosts efficiency').",
+        "Explain like a person talking, not a manual listing steps. Say why a step matters, not just what it is.",
+        "Hedge where the source hedges, decide where the standard is ours. 'For other functions, treat that as an indication of scale, not a promise.'",
+        "Trust the reader. No slogans, poster lines, rhetorical-question devices or manufactured punchlines ('Here is the thing.', 'This is where founders get burned.' are retired).",
+        "Talk about laws, lists and appendices as real objects: 'Article 4 is the definition hiring teams will live with', never 'Article 4 states that'.",
+        "Honest about limits: say what will not work, what takes time and what to leave until later ('Leave hosting and long-term metrics until the pilot has shown results.')."
+      ]
+    },
+    "point_of_view": {
+      "reader": "Second person throughout ('you', 'your team', 'your business').",
+      "firm": [
+        "'We' and 'our' are fine wherever they sound right: 'the AI services we provide', 'our guide to the market access list', 'one of the costliest mix-ups we see'.",
+        "Never 'our team' or 'our X team' (our enablement team, our services team). Describe what we do, not a team.",
+        "The reader's own teams are fine to mention ('your finance team')."
+      ],
+      "brand_name": "Write 'United Consulting' in prose, in every series. Never the bare acronym 'UCA' and never '(UCA)'. This supersedes the 11 Nov 2026 AI-series rule that used 'United Consulting Asia' (17 Nov 2026). The closing CTA keeps 'Contact United Consulting'.",
+      "service_mentions": [
+        "Promise help, never deliverables or attestations: 'the AI services we provide can help you check X', never 'we check your X' or 'we ensure your compliance'. The reader stays the accountable party.",
+        "A service mention follows from the reader's problem. It is one sentence, it comes after the useful content, and it never interrupts an explanation.",
+        "No shopping frames: never hand the reader a vendor-evaluation kit ('when you talk to firms, ask...', 'ask for demos and references'). End such sections on a quality standard or a soft 'can help' line.",
+        "Never name or link service competitors, or vendors whose product the post teaches. The blocklist and the sourcing exceptions are in the Blogs Playbook."
+      ]
+    },
+    "engagement": {
+      "summary": "The AI series supplies the language and length. These rules add the attention and retention the AI series lacks, taken from the legal, regulatory and news posts.",
+      "hook_then_answer": {
+        "rule": "Open on the reader's situation or the stake, then give the direct answer in plain prose within the first ~100 words, before the TL;DR. A skimmer who stops at the first paragraph should still leave with the answer.",
+        "hook_types": {
+          "scene": "Evergreen guides. Name a moment the reader recognises: 'It is 11pm in Ho Chi Minh City and a customer has just messaged about a wrong order.'",
+          "stake_first": "Legal and regulatory posts. Instrument, date and who it hits: 'From 5 December 2026, the paperwork behind every foreign hire in Vietnam runs on a new rulebook.'",
+          "curiosity": "When a hidden detail causes the problem: 'Somewhere in your Investment Registration Certificate (IRC) application there is a table that looks harmless.'",
+          "thesis": "When the answer is a claim worth defending: 'Executive hiring in Vietnam is hard for a specific reason.'",
+          "lead_story": "Monday News. The week's biggest story and its numbers, in the first sentence."
+        },
+        "naming_the_question": "Where it helps, say the reader's question out loud right after the hook, then answer it: 'For companies staffing a Vietnam operation, the question is simple. Who needs a permit, who qualifies for an exemption, and what has to be filed before the rules change.'",
+        "avoid": "Do not spend the whole opening on the scene and push the answer into the TL;DR. Do not open with what the guide covers ('This guide explains...') before the reader knows why they should care."
+      },
+      "headings_that_pull": {
+        "rule": "No fixed formula. Use judgement. Each heading should steer the reader to a question they now have and then answer it in the section. Mix question headings, tension headings and searchable-query headings across a post.",
+        "kinds": {
+          "question": "'Who Counts as an Expert Under the New Rules?' / 'What If AI Adds Work Instead?'",
+          "tension": "'Where Does the Pipeline Actually Break?' / 'Which Mistakes Cost Founders Months?' / title: 'The Mismatch That Can Derail Your Registration'",
+          "searchable_query": "'How to Verify Your Business Line in Vietnam Before Investing' / 'Local AI vs Cloud AI: How to Choose for Your Business'"
+        },
+        "hard_line": "The reader must never be confused about what the section covers. Tension that hides the topic is a defect. If a heading needs the paragraph to make sense, rewrite it.",
+        "telegraphing": "A skimmer should learn the argument from the headings alone."
+      },
+      "analogy": {
+        "rule": "Use a plain analogy where a concept is abstract, usually once or twice per post, never forced: 'Think of Appendix IV as a menu, not a fence: 142 activities that are perfectly legal to run, but only once you meet the conditions.'",
+        "test": "The analogy must make the idea easier to grasp at first glance. If it needs explaining, cut it."
+      },
+      "experience_signals": {
+        "rule": "Lines that show the firm has seen the problem build trust and E-E-A-T: 'Confusing this list with the foreign-investor list is one of the costliest mix-ups we see.'",
+        "guardrails": [
+          "Only general patterns that are honestly true of advisory work in Vietnam. Never invent a client, a case, a quote or a statistic.",
+          "One or two per post. More reads like a sales pitch."
+        ]
+      },
+      "worked_examples": {
+        "rule": "At least one worked example per evergreen post with real numbers the reader can picture, and where possible tie them together: 'The Monday pipeline review drops from two hours to about twenty minutes, the Friday report from an afternoon to a ten-minute check... that one example week hands back roughly seven hours.'",
+        "framing": "Frame invented scenarios as scenarios ('For example, picture a small sales team...'). Vary the lead-in: 'Picture this' / 'Take invoice data entry' / 'Say your...'. Do not open three examples with 'picture'."
+      },
+      "so_what_every_section": "Every section ends with, or contains, an implication paragraph that answers 'how does this affect me?' concretely: what changes for the reader and what to do. It must not restate the story. A section that reads like a data dump with no clear so-what is a defect.",
+      "retention_moves": [
+        "Answer each H3 question immediately beneath it. The first sentence is the answer.",
+        "Name the trap before the fix ('It happens when you bolt the tools onto processes still designed around people.'), then give the fix.",
+        "Use honest trade-offs instead of one-sided advice: 'Local AI buys control and predictable costs at high volume. Cloud AI buys frontier capability and instant start.'",
+        "Close sections that open a decision with a short practical test or checklist the reader can run themselves.",
+        "Vary rhythm across sections: list, short paragraph, worked example, decision test. Avoid five sections in a row with the same shape."
+      ]
+    },
+    "readability": {
+      "paragraphs": "Maximum 75 real words per body paragraph (TL;DR exempt). One idea per visible block. If a paragraph fills a screen, split it.",
+      "split_and_bold_rhythm": "Keep it: short blocks, key terms and main points bolded surgically. It reads well, so do not flatten it (11 Nov 2026).",
+      "lists": {
+        "rule": "Any enumeration of three or more items becomes a list. Things, steps, conditions or cases never stay a comma chain in prose. Staying in prose needs a reason.",
+        "numbered_vs_bullets": "Numbered lists for sequences and steps. Bullets for parallel items and checklists.",
+        "list_item_shape": "Bold lead phrase, full stop, then one or two plain sentences: '- **Pilot small.** Give one team four to eight weeks, a fixed budget and one metric that matters.'",
+        "exceptions": "TL;DR paragraphs stay one paragraph. Source and citation strings stay inline."
+      },
+      "inline_glosses": "Explain a term the first time it appears, in brackets, in everyday words: '**structured data** (records kept in neat rows and columns)', 'Reconciliation (matching your records against the bank)'.",
+      "acronyms": "Spell out every non-obvious abbreviation on first body use as 'Full Form (ABBR)', then use the short form: 'artificial intelligence (AI)', 'small and medium-sized enterprises (SMEs)', 'Ho Chi Minh City (HCMC)', 'Investment Registration Certificate (IRC)'. Headings may use the short form once it has been expanded.",
+      "plain_numbers_for_non_specialists": "Percentages over point values, no index points, no unexplained terms.",
+      "tables_and_formulas": [
+        "Tables for structured data: rates, side-by-side comparisons, worked numbers.",
+        "Calculations written as formulas with symbols, each on its own line: 'VAT Payable = Output VAT − Input VAT'. Title Case the terms and put a space before % in labels ('Rate %')."
+      ]
+    },
+    "emphasis": {
+      "bold_density": "One or two surgical bolds of 2-4 words per section, including news story bodies (roughly 10-15 per news edition). Bold key terms where they are named and the main point of the section. Never a whole sentence, except the closing CTA.",
+      "internal_link_anchors": "Always bolded (house canon).",
+      "external_link_anchors": "Never bolded."
+    },
+    "mechanics": {
+      "spelling": "British English: modernise, programme, organisation, licence (noun), judgement, centre.",
+      "dashes": "No em dashes and no en dashes anywhere. Use commas, colons, full stops, or 'to' for ranges. The TL;DR label uses a plain hyphen: '**TL;DR** - '.",
+      "exclamation_marks": "Never.",
+      "apostrophes_and_quotes": "Curly in final output (’ “ ”).",
+      "colons": "Lowercase after colons and semicolons in prose ('three traits: they fit one workflow'). Proper nouns, acronyms and legal-citation heads keep capitals. List items keep their own capital first word.",
+      "numbers": "Digits for every measure: durations, timings, amounts, counts and figures in steps, lists, tables and comparisons ('About 5 business days', '3 to 7 business days', '29 banks'), so they read consistently beside 10+ figures (20 Nov 2026). Words only for non-measure uses ('one director', 'the first step', 'two hours' in running prose is fine but prefer digits where a list or comparison mixes numbers). Proper names keep their spelling.",
+      "percentages": "Always the % sign: '26%', never '26 percent'.",
+      "money": "'US$10 billion', 'VND 250 million', 'VND 19,840 per litre'. Spell out the currency on first use where readers may not know it: '1,804 Vietnamese dong (VND)'. Ranges with 'to': 'VND 190 million to VND 600 million'.",
+      "estimates": "Numbers and prices are estimates unless a source is exact: ranges with hedges ('roughly $15 to $400'), '~' on visual figures, and 'indicative published prices, not quotes' wherever vendor prices appear.",
+      "dates": "Day Month Year, no ordinals: '1 March 2026', '5 December 2026'. Short month only in the news title: '16 Nov 2026'. Scheduled or evergreen posts avoid relative time ('last week').",
+      "legal_citations": "Exact number, type and date on first mention: 'Law No. 134/2025/QH15, in force since 1 March 2026', 'Decree No. 356/2025/ND-CP', 'Decision 1671/QD-TTg (August 2026)'. Link the instrument to its official source. Shorter form after that ('Decree 393/2026').",
+      "title_case": "AP Title Case for titles, H2s and H3s. News implication H3s are sentence case questions ('What should exporters do while the probes run?')."
+    },
+    "linking_language": {
+      "internal_links": [
+        "Weave the link into a sentence that tells the reader why to click: 'The **business data readiness** guide covers what good records look like.' / 'Proper return on investment (ROI) tracking has its own methods, covered in **measuring AI returns**.'",
+        "Anchors are 2-4 meaningful words naming the destination's topic. Never start an anchor with 'our'; start on the meaningful word.",
+        "Place a link where the curiosity fires, so a curious reader reaches the next topic without hunting.",
+        "The AI-series signpost pattern is acceptable. The rule is variety: vary the verb and the frame ('covers', 'shows the method', 'sets out', 'the detail is in', 'see how'), use each framing phrase at most once per post, and never stack signposts in consecutive paragraphs. No hard cap (17 Nov 2026).",
+        "Every post links its matching service page at least once (Nov 2026), e.g. https://www.unitedconsulting.asia/our-services/ai-services/ for AI posts. Anchor bolded like every internal link.",
+        "Cross-link sibling posts where a bolded concept has its own post: <a href=\"https://www.unitedconsulting.asia/blog/<slug>/\"><strong>anchor</strong></a>. Only where relevant, never the same target twice in one section (H2 to next H2), never a post to itself. A sentence listing named concepts is bolded and is a good link spot.",
+        "Internal link format on the new site is the plain /blog/<slug>/ URL (old /blog/united-consulting-blog-1/<slug>/ links still work but are rewritten at render time)."
+      ],
+      "external_links_and_attribution": [
+        "Attribution always ships with its hyperlink, and the link sits inside the sentence on the claim's natural words, house news style: 'Jensen Huang is <a href=\"...\">stepping down</a> as chief executive...'.",
+        "Cut 'reported by X', 'according to X', '(Source: X)' and 'A study published by X found'. Keep the URL, drop the publisher name unless it adds credibility the reader needs (a government decree, a named research body).",
+        "Long legal parentheticals get simplified: 'the <a href=\"...\">current rules</a> (Decree 254/2026) require every invoice as structured XML data', not a chain of decree and circular numbers.",
+        "Stats carry the date and, where useful, the study author: 'A 2026 adoption study found that <a href=\"...\">26% of Vietnamese businesses</a>, around 245,000 firms, now use AI.'",
+        "Research authorities (OECD, ILO, VCCI, Gartner) may be named as study authors where it adds weight; link the media coverage, not their own pages.",
+        "No bare URLs in body text."
+      ],
+      "framing_phrase_pool": [
+        "what this means for",
+        "see how",
+        "the detail is in",
+        "sets out",
+        "covers",
+        "shows the method",
+        "walks through",
+        "explains",
+        "separates",
+        "lists"
+      ]
+    },
+    "seo_geo_wording": {
+      "summary": "Reader-friendly first, but written so Google ranks it and AI answer engines can lift clean answers from it.",
+      "rules": [
+        "Focus keyword from real query language ('AI for business', 'work permit Vietnam 2026', 'local AI vs cloud AI'). Put it in the title (at the start where it reads naturally), in the first 100 words and in at least one H2.",
+        "Weave the keyword with varied framings at roughly 1 to 1.5% density. Intrusive repetition is a defect: readability wins every tie.",
+        "Answer-first under every heading: the section's bottom line sits in its first sentence or two, so an answer engine can quote it on its own.",
+        "Write one quotable definition sentence for the core concept: 'AI for business means using software that goes beyond fixed rules, often learning from data, to take on work that usually needs human judgement.'",
+        "Question headings mirror how people actually search ('How Long Should an Executive Search Take?').",
+        "Name entities precisely: laws with numbers, agencies by full name, figures with source and date. Vague claims are not citable.",
+        "Carry Vietnam and Southeast Asia relevance inside the topic, never bolted on: 'if you run a small business in Vietnam or elsewhere in Southeast Asia'. Vary that call-out across posts in a series.",
+        "One topic per page. The main search phrase people actually type (the phrasing the queries and the top-ranking pages share; a Search Console export wins only when the editor gives one) goes in the title, the first paragraph and at least one H2 (Nov 2026).",
+        "SEO title: at most 60 characters, leads with the main search phrase, carries the same year as the on-page title, no clickbait words ('Best', 'Proven', 'Ultimate'). News SEO title ends '- DD Mon YYYY'.",
+        "Meta description: 140 to 158 characters, one plain specific sentence with the main phrase, saying what the reader gets.",
+        "focusKeyword: the main search phrase in lowercase. There is no Rank Math on the new site; SP push copies the .meta.json SEO fields into Strapi's seo component, and the site builds the meta tags and schema from it.",
+        "Never change a slug. After updating posts, list their URLs (https://www.unitedconsulting.asia/blog/<slug>/) for the SEO owner to request re-indexing (Google Search Console)."
+      ]
+    },
+    "structure": {
+      "order": [
+        "Title (see `titles`).",
+        "Opening: 1-3 short paragraphs. Hook, direct answer within ~100 words, who it is for. Optionally one service line ('The **AI services we provide** help from first training to full rollout.') or a sibling-post link.",
+        "TL;DR paragraph (see `tldr`).",
+        "No 'In this guide' list: the site builds the table of contents on push (20 Nov 2026). News keeps its bolded headline list.",
+        "Body: H2 sections, with H3s to break long stretches. Under 150 words per heading on average.",
+        "One mid-post CTA paragraph at a natural section seam (see `ctas`).",
+        "'Conclusion' H2, bare: never 'Final Thoughts', 'Conclusion: ...', 'In Conclusion' or 'Key Takeaway'.",
+        "Closing CTA paragraph (fully bold) as the last body block.",
+        "Series posts additionally carry a series navigation list ('Part X of N' or the series' own list) linking every article.",
+        "'Frequently Asked Questions' H2 with the FAQ accordion, after the closing CTA, as the very end of the post (see `faq`)."
+      ],
+      "conclusion": "Two or three short paragraphs. Restate the bottom line in fresh words (never a copy of the TL;DR), give one decisive next step, and where relevant a forward look (upcoming dates, what to watch). Then the CTA. Example: 'Whatever you start first, pilot it in weeks rather than quarters, and let the evidence choose your next move.'"
+    },
+    "tldr": {
+      "label": "'**TL;DR** - ' (bold label, plain hyphen, then the text). Never an en or em dash.",
+      "placement": "Fixed: directly after the opening paragraphs. In news, after the bolded headline list.",
+      "shape": "One paragraph, roughly 50 to 100 words, exempt from the 75-word cap. Never a list.",
+      "content": "The definition or direct answer, the one or two numbers that matter, any legal duty or deadline, and the first step. May carry one or two bolds and one internal link (for spokes, the pillar link).",
+      "styling": "Dark grey left rule and light grey fill: border-left 4px solid #4B4B4B; background #F3F3F3; padding 18px 24px (10 Nov 2026).",
+      "example": "**TL;DR** - AI improves productivity when it absorbs repetitive drafting, summarising, scheduling and data handling, which is where most small business workload hides. In admin, sales, human resources (HR) and operations, staff can recover several hours a week. Vietnamese businesses **already see results**, with 72% of local AI adopters reporting higher productivity. Start with one repetitive, low-risk task, keep people on review, then expand."
+    },
+    "ctas": {
+      "count": "Exactly two mailto links per post: one mid-post, one closing.",
+      "mid_post": {
+        "shape": "One paragraph at a natural section seam, the whole sentence bolded with the plain mailto anchor inside, same as the closing CTA (17 Nov 2026): '<strong>[Tailored question]? Email <a href=\"mailto:info@unitedconsulting.asia\">info@unitedconsulting.asia</a> [short tailored tail].</strong>'",
+        "example": "**Working out which tasks to hand to AI first? Email info@unitedconsulting.asia to talk through your shortlist.**"
+      },
+      "closing": {
+        "shape": "Final block, one natural sentence, the whole sentence bolded with the plain mailto anchor inside: '**Thinking about entering or expanding in Vietnam? Contact United Consulting at <a href=\"mailto:info@unitedconsulting.asia\">info@unitedconsulting.asia</a> to map how {topic} fits your {Vietnam|entry|expansion|implementation} plans.**'",
+        "tail": "Vary the tail per post topic: 'to map how the new work permit rules reshape your staffing plans', 'to map how this week’s chip, trade and financing changes affect your 2027 plans'.",
+        "wording_law": "'in Vietnam', never 'in Saigon and Vietnam'."
+      }
+    },
+    "titles": {
+      "case": "AP Title Case. No series prefix ([AI N], [Legal N]) in the title; prefixes are tracking names for notes and chat only.",
+      "patterns": [
+        "Query + payoff: 'How to Use AI in Your Business: Save Hours Every Week'",
+        "Topic + practical frame: 'AI Workflow Automation for SMEs: What to Automate First and Why'",
+        "Stake or mistake: 'CPC vs VSIC Codes in Vietnam: The Mismatch That Can Derail Your Registration' / 'Vietnam Investment Law 2026: What Changed from the 2020 Law, and What Foreign Investors Still Get Wrong'",
+        "Rule change: 'Vietnam’s New Work Permit Rulebook for Foreign Workers: What Decree 393/2026 Changes'",
+        "Question: 'Is Your Data Ready for AI in 2027? A Practical Checklist for SMEs'"
+      ],
+      "year": "Every post carries a year in the title (Nov 2026). If the title already weaves a year in naturally ('in 2027', 'A Practical 2027 Guide'), keep it; otherwise end the title with '(2026 Guide)' (or the current year). The SEO title uses the same year as the on-page title. Never change the slug when updating a title.",
+      "rule_of_thumb": "Searchable and instantly understandable: plain-English wording with the query terms in natural order, never stilted front-loaded constructions."
+    },
+    "length": {
+      "floor": 1350,
+      "target": 1500,
+      "soft_ceiling": 2000,
+      "rule": "Around 1,500 to 2,000 words, floor 1,350, counted without the FAQ (20 Nov 2026). Going over 2,000 is fine when the detail is needed (the AI pillar runs ~2,450); say why in the hand-back. Cuts for repetition get spent on new, relevant information, never padding (17 Nov 2026).",
+      "counter_note": "qa.mjs and SP audit count the body from the opening to the closing CTA, FAQ and table of contents excluded, number-only tokens ignored. The AI-series model posts measure 1,800 to 2,090 (pillar 2,454)."
+    },
+    "banned": {
+      "phrases": [
+        "Discover why / Discover how",
+        "unlock",
+        "navigate the complexities",
+        "in today's fast-paced world",
+        "game-changer",
+        "delve",
+        "seamless",
+        "robust",
+        "leverage (as a verb)",
+        "cutting-edge",
+        "a strategic business function",
+        "It is important to note that",
+        "In conclusion",
+        "Final Thoughts",
+        "Making the Smart Choice",
+        "Take Control of Your...",
+        "Here is the thing.",
+        "our team / our X team",
+        "we ensure your compliance",
+        "UCA (in prose)"
+      ],
+      "patterns": [
+        "Em and en dashes.",
+        "Exclamation marks.",
+        "Rhetorical questions as a device (question headings are fine; 'Sound familiar?' is not).",
+        "The 'not X, it is Y' contrast more than twice per post (the AI series leans on it: 'national policy, not a novelty', 'task removal, not magic', 'not a moonshot').",
+        "Triplet lists in prose ('faster, cheaper and smarter') used for rhythm rather than content.",
+        "Opening several sections or examples with the same frame ('Picture...', 'If you run a small business...').",
+        "Restating the previous section in different words.",
+        "Bare attributions with no link."
+      ],
+      "humanizer_pass": "Before any draft is called done, run the humanizer pass: the uca-blog-writer skill's scripts/ai-isms.mjs (the avoid-ai-writing detector) and its references/ai-isms.md. House formatting wins conflicts: Title Case headings, curly apostrophes, bolded internal anchors and the TL;DR block survive."
+    },
+    "format_markup": {
+      "status": "Final (17 Nov 2026; flow updated 20 Nov 2026). Posts are HTML (contentHtml) in Strapi (cms.unitedconsulting.asia), which the live site reads through a Cloudflare Worker. Edit flow: follow this skill (SKILL.md): write or pull the <id>.html/<id>.meta.json draft, run the skill's scripts/spacing.mjs and scripts/qa.mjs, push to Strapi as a draft with SP (scripts/strapi.mts), then check it with the Strapi Preview button. The markup rules below are unchanged.",
+      "paragraph": "<p class=\"has-text-align-justified wp-block-paragraph\" style=\"text-align: justify; margin: 0 0 17px;\">. Paragraphs are 17px apart.",
+      "headings": "<h2 class=\"wp-block-heading\" style=\"margin: 0 0 14px;\"> and the same for H3.",
+      "lists": "<ul class=\"wp-block-list\" style=\"margin: 0 0 17px;\"> (or ol). The gap above a list equals the gap below it (17px): no spacer or empty line after a list.",
+      "spacing": [
+        "Every heading (H2, H3, the FAQ H2) gets an 18px spacer before it: <div style=\"height: 18px; margin: 0;\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>. That makes every section break 35px.",
+        "No spacer before a paragraph, list or image. Never a spacer between two paragraphs.",
+        "After an image directly before a heading, use an 11px spacer so the break is still 35px."
+      ],
+      "images": "<figure class=\"wp-block-image size-large\" style=\"margin: 24px 0;\">: a little more air than text, no spacers around images. Only after a complete paragraph.",
+      "links": "Internal: <a href=\"https://www.unitedconsulting.asia/blog/<slug>/\"><strong>anchor</strong></a>. External: plain <a href=\"...\">text</a>.",
+      "tldr_style": "Add 'border-left: 4px solid #4B4B4B; background: #F3F3F3; padding: 18px 24px;' to the TL;DR paragraph's inline style.",
+      "tables": "Comparison tables (side-by-side options, fees, timelines) use the plain house table, as in live post 6630: <figure class=\"wp-block-table\"><table><tbody><tr><th>Column</th><th>Column</th></tr><tr><td>...</td><td>...</td></tr></tbody></table></figure>. No inline styles, no <thead>, header cells in the first row as <th>; 2-4 columns, short cells, digits for figures; a link may sit in a cell (Note column). The site styles it. One sentence before the table says what it compares."
+    },
+    "faq": {
+      "rule": "Every post ends with an FAQ of 3 to 5 questions (Nov 2026), placed after the closing CTA.",
+      "questions": "Real search questions, phrased the way people type them ('Is AI expensive for small businesses?'). Source them from real question queries (autocomplete, 'People also ask', the top pages' question headings), or a Search Console export when the editor gives one. Do not repeat a heading word for word.",
+      "answers": "2 to 4 sentences, self-contained (Google can show them alone), answer in the first sentence, at most one link.",
+      "behaviour": "First question open on load; one open at a time and one always open; the block keeps a fixed height so the page never jumps; white cards, blue border when open, soft grey shadow, no blue glow.",
+      "markup": "The ready-to-copy FAQ block (heading, <style>, <div class=\"uca-faq\"> with <details class=\"uca-faq-item\"> items) is in section 7 of the uca-blog-writer skill (SKILL.md). The skill script scripts/spacing.mjs then adds name=\"uca-faq\", open on the first item and the fixed-height script; SP push copies the items into Strapi faq[], which the site turns into FAQPage schema."
+    },
+    "diagrams": {
+      "style": "Design language of the kick-off plan PDF (references/design-reference-kickoff-plan.pdf), coded in templates/viz-house.css: Poppins for titles, labels and figures, Roboto body; letter-spaced uppercase blue eyebrow labels; header = 42px UCA logo with a short blue accent bar plus a letter-spaced context line at right; numbered steps on a thin rule; light blue tinted callouts with a bold lead; navy takeaway band; short source line. Page #f6f8fc, white cards with thin borders. Colours: blue #004bac, deep blue #003a86, navy #12305a, green #2f7f42 for the title highlight and positive cards. No orange or red. Title Case titles and box headings. Figures in caps units (IDR 10BN). Take the language, not a fixed layout: design each layout for its content and fill it (figures, a worked example, a callout or band), never one sparse box. Text no smaller than 9.5px labels / 12px body at 613px wide (rendered 3x). (20 Nov 2026)",
+      "reference": "First example: post 6632 PT PMA visuals (Drafts/2026-11-20-pt-pma-indonesia/visuals/src). Render with scripts/render-viz.mjs (3x, lossless WebP); the website repo renderer (2x, lossy q90) blurred small text and is retired for blog visuals. Keep HTML sources in the batch folder (visuals/src/)."
+    }
+  },
+  "post_types": {
+    "evergreen_guide": {
+      "covers": "Service Pillar programme posts (AI pillar and spokes, Company Setup), standalone guides (hiring, tax, setup, comparisons such as SGVN).",
+      "opening": "Scene or thesis hook, then the direct answer within ~100 words.",
+      "headings": "Mostly question H2s, mixed with tension and searchable-query headings; question H3s under long H2s.",
+      "must_have": [
+        "At least one worked example with numbers.",
+        "A decision test or checklist where the post leads to a choice.",
+        "The service section sits late (for example 'What Does an AI Consulting Firm Do?') and frames help, not deliverables.",
+        "Spokes link the pillar in the opening or TL;DR; pillars link each spoke where its topic comes up."
+      ],
+      "example_opening": "Supplier bills land in three inboxes, the bank feed never matches itself, and month end arrives with a pile of receipts nobody wants to read. If you run finance for a small team in Vietnam, this is where the month disappears."
+    },
+    "legal_explainer": {
+      "covers": "Investment Law series, decree breakdowns (Decree 342/2026, Decree 393/2026), business-line and licensing explainers.",
+      "opening": "Stake-first: the instrument, its effective date, what it replaces and who it affects, then the reader's question named and answered.",
+      "headings": "Question H2s that track what a founder would ask in order ('What Exactly Does Decree 393/2026 Cover?', 'Who Counts as a Foreign Worker?'), plus at least one mistakes or tension heading ('Which Mistakes Cost Founders Months?').",
+      "must_have": [
+        "Exact citations with numbers and dates, linked to official sources.",
+        "Articles, appendices and lists described as real objects with plain explanations.",
+        "A plain analogy for the core concept where one helps.",
+        "A 'what to check now' or 'which papers should be ready' section with concrete actions.",
+        "Statutory deadlines stated as deadlines, not promised outcomes."
+      ],
+      "example_opening": "From 5 December 2026, the paperwork behind every foreign hire in Vietnam runs on a new rulebook. Decree 393/2026/ND-CP replaces Decree 219/2025/ND-CP entirely, keeps the work permit at the centre of the system, and widens the list of people who no longer need one."
+    },
+    "monday_news": {
+      "covers": "Vietnam Business News: Week in Review (DD Mon YYYY), published Mondays.",
+      "title": "Fixed: 'Vietnam Business News: Week in Review (16 Nov 2026)'. No prefix.",
+      "opening": [
+        "Paragraph 1: the lead story with its numbers and stakes, in news style.",
+        "Paragraph 2: 'Also this week:' one sentence folding the other stories, then 'This edition covers developments through DD Month YYYY, plus earlier decisions.'",
+        "A line introducing the list, then a bolded list of every story headline.",
+        "TL;DR.",
+        "One line linking one or two relevant UCA guides ('Check out our guides to the **market access list** and the **investment policy approval** before you model any move in this edition.')."
+      ],
+      "story_shape": {
+        "h2": "Plain-English statement headline carrying the query terms naturally: 'US Trade Probe on Vietnam Extended to February 2027'. Never stilted constructions such as 'US Extends Section 301 Trade Probe on Vietnam...'.",
+        "body": "Two to four short paragraphs: what happened, the key numbers, context and the official or subject response.",
+        "h3": "A sentence-case implication question: 'What should exporters do while the probes run?' / 'What does this mean if you are financing an expansion?'. Answered immediately with what to check or do, specific to businesses in Vietnam."
+      },
+      "news_framing": [
+        "Allegations read 'X is investigating whether Y', never as fact, and the subject's own response sits in the same paragraph.",
+        "Name the index, not the sector: 'the Philadelphia Semiconductor Index fell 12.2%'.",
+        "Differing official statistics are attributed where used ('by US counts').",
+        "Statutory deadlines are not promised outcomes ('reaching its statutory deadline on 29 November').",
+        "Link to the previous edition when a story continues ('as covered in the **9 November edition**')."
+      ],
+      "closing": [
+        "'Key Takeaways' H2: one line per story, bold short label then one action sentence ('**Trade:** Keep tariff buffers and origin files ready while both US probes run.').",
+        "'Conclusion' H2: two or three short paragraphs pulling the main actions together plus a forward look at dated events to watch, then one internal link.",
+        "Closing CTA tailored to the week's themes."
+      ],
+      "length": "Same floor, target and soft ceiling as `core.length`. Content first: never pad or gut a story to hit a number."
+    }
+  },
+  "pre_ship_checklist": {
+    "checked_by_scripts": "The skill's qa.mjs (drafts) and SP audit (Strapi) check these, so do not re-check them by reading: fix every FAIL and read every 'look' spot. FAIL: year in the title and the same year in the SEO title; SEO title at most 60 characters and no clickbait words; description 140 to 158; main search phrase in the title, first paragraph and an H2; service page linked; no self-link and no sibling twice in one section; exactly two mailto CTAs, both fully bold, closing CTA before the FAQ; FAQ of 3 to 5 with the first open; word floor; em/en dashes; exclamation marks; 'UCA' and 'our team' in prose; banned phrases; competitors; bolded external links; 'reported by' / 'according to'; old spacing. Look: paragraphs over 75 words, long sentences, 4+ item comma chains, spelled-out numbers from 10, capitals after colons, unlinked outlet attributions, repeated openers and themes, over 2,000 words.",
+    "judgement": [
+      "Does the first ~100 words give the answer, not just the scene?",
+      "Would a skimmer get the argument from the headings alone, and is every heading clear about its topic?",
+      "Does every section answer 'how does this affect me?' without restating the story?",
+      "Any enumeration of three or more things, steps or conditions left as a comma chain in prose without a reason (readability.lists)? Make it a list.",
+      "One or two surgical bolds per section; internal anchors bolded, external not?",
+      "Signposts varied, no framing phrase used twice, none in consecutive paragraphs?",
+      "Every attribution linked on the claim words?",
+      "Service lines promise help, not deliverables; no shopping frames?",
+      "British spelling?",
+      "TL;DR: hyphen label, directly after the opening, one paragraph, grey box?",
+      "Over 2,000 words: is the reason real and stated?",
+      "The reader gate (Playbook section 4) run on every section, and the humanizer pass done?",
+      "Slug unchanged; checked in the Strapi Preview; updated URLs listed for the SEO owner to request re-indexing (Google Search Console)?"
+    ]
+  },
+  "changelog": [
+    "1.2.0 (20 Nov 2026): no 'In this guide' list, the TOC does that job; humanizer pass via ai-isms.mjs; length 1,500 to 2,000 counted without the FAQ or TOC, over when needed; pre-ship checklist split into what qa.mjs/audit check and what needs judgement; model post pointer; stale WordPress/import.ts/swap-viz lines updated for the Strapi flow. No writing rule changed.",
+    "1.1.0 (17 Nov 2026): SEO rules (year in title, service-page link, FAQ accordion, never change slugs); final spacing on the Next.js site (17px paragraphs, no spacer after lists, 24px around images); mid-post CTA now fully bold; sources embedded in the sentence; diagram style; edit workflow via tools/ai-posts."
+  ]
+}

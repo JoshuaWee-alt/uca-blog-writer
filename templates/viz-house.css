@@ -1,0 +1,50 @@
+/* UCA in-article visual house style (20 Nov 2026), adapted from the kick-off plan PDF the editor picked
+   (reference: <skill>/references/design-reference-kickoff-plan.pdf). Link it from visuals/src/*.html with
+   <link rel="stylesheet" href="{{SKILL}}/templates/viz-house.css">  (render-viz.mjs resolves {{SKILL}})
+   plus the Google Fonts link for Poppins 500/600/700 and Roboto 400/500/700.
+   Take the LANGUAGE (type pairing, eyebrow labels, numbered steps on a rule, tinted callouts, navy takeaway band,
+   label/value rows). The layout of each visual is designed fresh for its content: never copy a fixed layout. */
+/* 20 Nov 2026 (editor): colours deepened for contrast; pale tints read washed out. Vary tints per visual when it helps. */
+:root{--navy:#0f2a52;--blue:#004bac;--deep:#003a86;--green:#24703a;--ink:#141c29;--body:#2e3a4c;--muted:#56616f;
+  --rule:#cdd9ea;--tint:#dfe9f7;--gtint:#d2e8d8;--gline:#b5d6bf;--page:#f3f6fb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:613px;background:var(--page);font-family:'Roboto',sans-serif;color:var(--body);font-size:13px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.c{padding:28px 28px 26px}
+/* header: big logo with the short blue accent bar, letter-spaced context line at right */
+.hd{display:flex;justify-content:space-between;align-items:flex-start}
+.hd .logo img{height:42px;display:block}
+.hd .logo i{display:block;width:44px;height:4px;border-radius:2px;background:var(--blue);margin-top:10px}
+.hd .ctx{font-family:'Poppins',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--blue);text-align:right;line-height:1.6;margin-top:4px}
+/* section label + title */
+.eb{font-family:'Poppins',sans-serif;font-weight:600;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue)}
+.ttl{font-family:'Poppins',sans-serif;font-weight:700;font-size:25px;line-height:1.18;color:var(--navy);margin-top:4px;letter-spacing:-.2px}
+.ttl em{font-style:normal;color:var(--green)}
+.lead{font-size:13.5px;color:var(--body);margin-top:6px}
+.sec{margin-top:20px}
+.sec>.eb{padding-bottom:7px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+/* cards, figures, small caps labels */
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px}
+.tcard{background:var(--tint);border:1px solid #c9d8ee;border-radius:10px}
+.gcard{background:var(--gtint);border:1px solid var(--gline);border-radius:10px}
+.fig{font-family:'Poppins',sans-serif;font-weight:700;color:var(--navy);letter-spacing:-.3px}
+.cap{font-family:'Poppins',sans-serif;font-weight:600;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.h{font-family:'Poppins',sans-serif;font-weight:600;color:var(--navy);font-size:14px;line-height:1.3}
+/* numbered steps on a thin rule */
+.steps{display:grid;position:relative}
+.steps::before{content:"";position:absolute;left:17px;right:17px;top:17px;height:2px;background:var(--rule)}
+.dot{position:relative;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Poppins',sans-serif;
+  font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+.dot.b{background:var(--blue)}.dot.g{background:var(--green)}
+/* bullets */
+ul.b{list-style:none}
+ul.b li{position:relative;padding-left:15px;margin-top:5px}
+ul.b li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+ul.b.g li::before{background:var(--green)}
+/* tinted callout with bold lead, navy takeaway band */
+.note{background:var(--tint);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--body)}
+.note b{color:var(--navy)}
+.band{background:var(--navy);border-radius:10px;padding:14px 18px;color:#fff;font-size:13.5px}
+.band b{font-family:'Poppins',sans-serif;font-weight:600}
+.src{margin-top:10px;font-size:10.5px;color:var(--muted)}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1200px; height:675px; overflow:hidden; background:#07203f; }
+  .stage { position:relative; width:1200px; height:675px; overflow:hidden; font-family:'Barlow',Arial,sans-serif; }
+  .photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 52%;
+    filter:saturate(1.02) contrast(1.08) brightness(.88); }
+  /* Scrim: tune per photo; series covers must land at matched field luminance */
+  .scrim { position:absolute; inset:0;
+    background:
+      radial-gradient(88% 108% at 50% 50%, rgba(3,13,32,.89) 0%, rgba(4,16,38,.85) 46%, rgba(5,20,46,.71) 76%, rgba(4,17,40,.78) 100%),
+      linear-gradient(0deg, rgba(2,11,28,.64) 0%, rgba(2,11,28,0) 32%),
+      linear-gradient(180deg, rgba(2,11,28,.44) 0%, rgba(2,11,28,0) 22%); }}
+  svg.frame { position:absolute; inset:0; }
+
+  /* fixed series positions */
+  .header { position:absolute; top:112px; left:0; width:1200px;
+    display:flex; justify-content:center; align-items:center; gap:18px; }
+  .plate { background:#fff; border-radius:12px; padding:16px 26px;
+    box-shadow:0 18px 44px rgba(2,12,30,.55); }
+  .plate .logo { display:block; height:66px; }
+  .tag { background:#2f7f42; color:#fff; border-radius:12px; padding:23px 42px;
+    font-weight:700; font-size:21px; letter-spacing:2.5px; text-transform:uppercase;
+    box-shadow:0 14px 34px rgba(4,26,12,.45); }
+
+  .headline { position:absolute; top:292px; left:0; width:1200px; text-align:center;
+    font-family:'Oswald',Impact,sans-serif; font-weight:600; text-transform:uppercase;
+    font-size:62px; line-height:1.12; letter-spacing:.5px; color:#fff;
+    text-shadow:0 6px 34px rgba(3,14,36,.65); white-space:nowrap; }
+  /* highlight 'line box': inline-block + baseline is mandatory (spill/alignment, see Pitfalls) */
+  .headline .hl { display:inline-block; background:#2f7f42; color:#fff;
+    padding:1px 12px 4px; border-radius:6px; line-height:1; vertical-align:baseline;
+    box-shadow:0 8px 26px rgba(4,26,12,.5); }
+
+  .rule { position:absolute; top:466px; left:559px; width:82px; height:6px; background:#2f7f42;
+    box-shadow:0 0 26px rgba(47,127,66,.55); }
+  .tagline { position:absolute; top:504px; left:0; width:1200px; text-align:center;
+    font-family:'Barlow',Arial,sans-serif; font-weight:500; font-size:34px; letter-spacing:.3px;
+    color:#eef3fa; text-shadow:0 4px 22px rgba(3,14,36,.7); white-space:nowrap; }
+</style></head>
+<body>
+<div class="stage">
+  <img class="photo" src="__PHOTO__">
+  <div class="scrim"></div>
+
+  <!-- mirrored frame: radii 392/418/452/512, cx right 1510 / left -310, cy 337 -->
+
+  <div class="header">
+    <div class="plate"><img class="logo" src="__LOGO__"></div>
+    <div class="tag">__TAG_TEXT__</div>
+  </div>
+
+  <div class="headline">__HEADLINE_HTML__</div>
+  <div class="rule"></div>
+  <div class="tagline">__TAGLINE__</div>
+</div>
+</body></html>

@@ -1,0 +1,16 @@
+# secrets and per-person settings: never commit
+.env
+.user.json
+.env.*
+!.env.example
+
+# installed / generated
+node_modules/
+__pycache__/
+*.pyc
+.render-*.html
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,4 @@
+{
+  "_about": "Service competitors and vendor domains/names never named or linked in a UCA blog (Playbook section 1, competitor ban). Ported 18 Nov 2026 from the retired canon_lint.py. Lowercase tokens matched anywhere in a post's HTML or a search result URL. Add new ones here; qa.mjs, audit.mjs and research.mjs all read this file.",
+  "tokens": ["robertwalters", "michaelpage", "navigosgroup", "talentnetgroup", "adecco", "manpowergroup", "linksinternational", "hr2b", "jac-recruitment", "firstalliances", "deel.com", "remote.com", "oysterhr", "papayaglobal"]
+}

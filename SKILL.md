@@ -1,0 +1,407 @@
+---
+name: uca-blog-writer
+description: The one-stop skill for writing United Consulting (unitedconsulting.asia) blog posts end to end - research, SEO/GEO phrasing and meta, writing in the house voice, checks, in-article visuals, cover images, social captions and pushing the post into Strapi (cms.unitedconsulting.asia) as a draft. Give it just a title or topic and it runs the whole workflow. Covers evergreen guides, Service Pillar posts, legal explainers, standalone posts, revisions of existing posts, and the Monday "Vietnam Business News: Week in Review". Use whenever someone asks to research, write, draft, revise, retitle, check, add an FAQ or images to, make a cover or caption for, push to Strapi or preview a United Consulting blog, even if they don't name the skill. Commands: "news" (the weekly edition: news sweep, SME-first priorities, cover, draft), "export" (cover images and social captions for any posts, Word doc for bulk).
+---
+
+# United Consulting blog writer: the one-stop workflow
+
+Anyone at United Consulting can call this skill with a title ("write a blog on Vietnam work permits") and get a post
+at the house standard: real search phrasing, a newcomer-friendly read, the house voice, at least one designed visual,
+its own cover, a caption, and a Strapi draft ready for the editor to publish.
+
+**Names used below.** `<skill>` = this folder (where this SKILL.md is). `<drafts>` = `UCA_DRAFTS_DIR` from
+`<skill>/.env` (default `~/UCA Blogs/Drafts`). **`SP`** = `npx --prefix "<skill>" tsx "<skill>/scripts/strapi.mts"`
+(the Strapi tool; runs from any folder). "The editor" = whoever reviews and publishes posts for the company: the
+person who asked, unless they say someone else approves.
+
+## Commands (what to do when the skill is called)
+
+| The user says | Do |
+|---|---|
+| a title or topic, "write a blog on ...", or nothing else | **Write**: the Quick start below |
+| `news`, "Monday News", "week in review", "this week's news" | **News**: the section "News command" below, then `references/news.md` |
+| `export`, "export the cover", "captions for ...", "I want to post ..." | **Export**: the section "Export command" below |
+| `revise <id or slug>`, "update / retitle / add FAQ to ..." | **Revise**: Stage 6 "Existing post", then stages 3-8 as needed |
+
+Every command starts with **First run** (once per person) and nothing else in between.
+
+## First run (once per person, before anything else)
+
+1. `node <skill>/scripts/profile.mjs show`. If it prints a profile, use it (its `authorId` is the default byline,
+   its `exportDir` the default export folder) and skip the rest of this section.
+2. **FIRST RUN:** `node <skill>/scripts/doctor.mjs`. If it reports a problem, stop and help fix it (`ONBOARDING.md`).
+   Never print, paste or log values from `.env`.
+3. Who is the user? Use what the system already tells you (the user's name or email in the session context, git
+   `user.name`) to guess, then run `SP authors` and ask ONE question: "Are you one of these authors: <list>? Or
+   should I create a new author for you (full name as it should appear on posts)?" Never guess silently.
+   - Existing author: note the id.
+   - New author: confirm the exact spelling, then `SP author-add "<Full Name>"` and note the new id. If it fails
+     (the API key may not allow it), ask the CMS admin to add the author, and use the editor's author id meanwhile.
+4. Ask where exported cover images should go for posting (suggest their Downloads folder:
+   `~/Downloads`). Then save both: `node <skill>/scripts/profile.mjs set name="<Full Name>" authorId=<id> exportDir="<folder>"`.
+
+## News command (Monday News)
+
+The weekly "Vietnam Business News: Week in Review", as done every week since Oct 2026. Follow `references/news.md`
+end to end; in short:
+1. **Edition and window**: the edition Monday (the next one unless the user names a date) and its news window (Monday
+   to Sunday before it). `SP list week-in-review` → pull the previous edition into `_prev/` and carry its open
+   threads.
+2. **Capture the latest news wherever it breaks**: the three scout lanes in `references/scout-lanes.md` (policy and
+   regulation; international, markets, trade and tech; Vietnam economy, investment, energy and infrastructure), run in
+   parallel when the agent can spawn background agents, else one after another. Each returns a fact table with exact
+   URLs and dates. Then verify every figure yourself in its source before it goes in.
+3. **Prioritise SME-first** (`news.md` section 3): laws and dated rules first, then trade and customs, costs, operations,
+   markets, global company stories last; frame each H2 around the business effect. Show the H2 order with one line on
+   why, and get one confirmation before writing the body.
+4. **Write** in the neutral news voice with the news bolding rules, build the markup, run `qa.mjs` (three news-format
+   FAILs are expected), flag whether a visual is worth making.
+5. **Cover** (`render-news-cover.mjs`, date line only), **push** the draft, **audit**, **preview link**, then the
+   **Export command** for the cover and the Monday News caption (`references/caption-news.md`).
+
+## Export command (covers and captions for posting)
+
+For posts written in this session or any post already in Strapi (by id or slug):
+1. **Which posts**: the batch just finished, or the ids/slugs the user names (`SP list <regex>` to find them).
+2. **Where**: the profile's `exportDir`. If none is saved, ask once ("Where should I save the cover images? If you
+   have no preferred folder, I'll use your Downloads folder."), use their answer or `~/Downloads`, and save it with
+   `profile.mjs set exportDir=...`.
+3. **Covers**: `node <skill>/scripts/export.mjs covers <batchDir | id | slug>... --to "<folder>"` (`--dry` first when
+   the folder already holds exports). It writes 1200x675 PNGs with the house names and flags posts that are still
+   drafts (their link will not work until published).
+4. **Captions**: one per post, written per `references/captions.md` (Monday News: `references/caption-news.md`) from
+   the post itself (`SP pull` it into `<drafts>/<date>-export/_src/` and read it with `to-text.mjs` when it was not
+   written in this session). Write them to `captions.md` in the batch (or `<drafts>/<date>-export/`), run
+   `ai-isms.mjs` on that file and fix the flags.
+5. **Deliver**: up to 3 posts, show each caption in chat as a copy-friendly block (never to the clipboard). **4 or
+   more posts (a bulk export): propose a Word doc** ("Shall I also put these in a Word doc with each cover?"). On
+   yes, save it as `"<folder>/Captions <YYYY-MM-DD>.docx"` in this format: per post a heading "<n>. <title>", the
+   cover picture (6 in wide), the caption exactly as posted, then a page break. Make it with what is already there,
+   in this order: (a) your agent's own Word/docx tool or skill if it has one; (b) else
+   `python <skill>/scripts/captions-docx.py <captions.md> <out.docx>` if `python -c "import docx"` works; (c) only if
+   neither, offer to install python-docx (`pip install python-docx`) or deliver the captions in chat only. Say where
+   the covers and the doc were saved.
+
+## Quick start: "write a blog on <title>"
+
+Do not ask for a brief. Run the stages in order with these defaults and stop for approval only twice:
+1. **Stage 0** (a few minutes): `SP next-id`, make the batch folder, fill `brief.md` from the title (post type from
+   the topic: a law or decree → `legal_explainer`; a how-to, cost or process question → `evergreen_guide`; reader =
+   founders and owners doing business in Vietnam; series = none unless `SP list <regex>` shows siblings in one).
+   Show the one-line angle and the working title. **Approval 1.**
+2. **Stages 1-5** without stopping: research decides the final title, main search phrase, H2s, FAQ and visual plan;
+   write; run the checks; make the visuals; draft the cover.
+3. **One review message** (Stage 3 step 3): summary table + visuals sheet + cover sheet. **Approval 2**, covering
+   all edits to text, visuals and cover wording.
+4. **Stages 5 (final), 6, 7, 8**: final cover, push the draft, audit, preview link, cover export, caption. Never
+   publish unless the editor says so.
+
+A Monday News edition follows `references/news.md` instead of stages 1, 4 and 5.
+
+## 0. What success looks like (the bar for "done")
+
+A post is done only when the editor could publish it without a second round. Scripts pass first; then every line
+below is true when you read the post the way a newcomer would. Each line came back as a correction at least once.
+
+1. **A newcomer understands it on first read.** Someone who knows nothing about the country or the topic follows
+   every section without re-reading. Plain spoken English, not textbook prose (FK grade 6-9, legal names aside). Each
+   section opens with its plain answer ("Sometimes.", "Yes."). The hardest concept gets the most explaining: split it
+   into H3 steps (Rule 1, Rule 2, how they work together, worked example), add one plain analogy and a side-by-side
+   table. If a section needs two reads, it is not done.
+2. **The intro tells the reader why this post is for them.** Off-market topics (another country, a partner's piece)
+   open with the bridge to our readers before any detail.
+3. **Acronyms: Full Form (ABBR) at first body use, the short form after.** Never the short form first, never
+   "ABBR (Full Form)". qa/audit FAIL on it.
+4. **Bold what a newcomer needs, generously.** Key terms where they are defined, and the rules or numbers that would
+   surprise someone new (deadlines, caps, who may not do what), plus each section's one-line takeaway: roughly 1-2
+   bold phrases per H2 section on top of the anchors. First occurrence only, never inside a link, never whole
+   paragraphs. Internal anchors bold, external never.
+5. **Numbers in digits, consistently.** Durations, timings, amounts and counts in steps, lists, tables and
+   comparisons use digits ("About 5 business days") so they line up with the 10+ figures beside them. Words only for
+   non-measure uses ("one director", "the first step"). Visual figures use caps units ("IDR 10BN").
+6. **Links send readers to us, or to articles only.** Link EVERY service page the post touches, not just one:
+   `/our-services/company-setup-advisory/`, `/our-services/business-operations/` (accounting, payroll, HR admin),
+   `/compliance-licensing-permits/` (visas, work permits, licences, tax), `/marketing-strategy-campaigns/`,
+   `/our-services/sales-audit-consulting/`, `/our-services/ai-services/`, `/supply-chain-sourcing-advisory/`,
+   `/business-health-check/` (all on `https://www.unitedconsulting.asia`; check each returns 200 before linking, the
+   list can change). Plus at least 4 live sibling posts (`SP list`). Bold, varied signposts.
+   **Opening section:** the part before the first H2 (hook, intro, TL;DR) carries 2-3 links: at least 2 internal
+   (service page or sibling post, bold) and at least 1 external source on its claim words. qa/audit FAIL without them
+   (Monday News exempt). Partner or third-party links go to articles, never service or CTA pages, and never to a page
+   competing with this post's topic. Official sources sit on the claim words (no Sources list). No dead links.
+7. **Every post has at least 1 relevant visual, sharp and full.** It shows the post's core message, not decoration,
+   and passes the critique in `references/visual-craft.md`. No figure may state a rule more broadly than the law does.
+8. **The cover is the post's own.** House system, its own topical photo (shared only within a named series), no
+   partner logos, matches `references/gallery/covers-sheet.jpg`, `check_cover.py` ALL CHECKS PASS.
+9. **Strapi holds exactly the post.** `SP push` then `SP audit` ok; preview link handed over.
+10. **Everything learned is written down** in the batch: `brief.md` Progress and `checks/<slug>.md`.
+
+## 1. Sources of truth (all inside this skill; read each ONCE per session)
+
+| What | File | When |
+|---|---|---|
+| Writing rules: voice, structure, titles, SEO/GEO wording, links, CTAs, FAQ, markup, diagrams, pre-ship checklist | `references/style.json` | Before writing. Wins on writing and markup |
+| Research method, sourcing, credibility, checks (the reader gate), SEO/GEO, lessons | `references/playbook.md` | Before research |
+| A whole house-standard post to imitate (moves to copy, known flaws) | `references/model-post.md` | Once, before writing an evergreen guide; legal: pull a Legal sibling |
+| AI-writing tells and how to fix each flag | `references/ai-isms.md` | After the detector runs |
+| Vietnam legal sources map | `references/vietnam-legal-sources.md` | Legal or regulatory topics |
+| Visual thinking: shape, craft floor, slop tells, critique score | `references/visual-craft.md` | Visual stage, before the first visual |
+| Approved covers and visuals to match (annotated) | `references/gallery/README.md` + `covers-sheet.jpg`, `visuals-sheet.jpg` | Cover and visual stages: one look each |
+| Cover house system | `references/covers.md` | Cover stage |
+| Captions | `references/captions.md` (news: `caption-news.md`) | Stage 8 |
+| Monday News edition | `references/news.md` (+ `scout-lanes.md`) | News only |
+
+The style JSON wins on writing and markup; this file wins on how a post gets onto the site. The editor's direct
+instruction in the session beats everything. Ask instead of guessing. Strapi is the truth for what exists and what is
+live: check with `SP list` before asserting any state.
+
+## 2. Ground rules
+
+- **Drafts only.** `SP push` writes Strapi drafts. Publish only when the editor says so in this session, and only
+  the posts they name (`SP publish <id>`, or Publish in the admin). Publishing makes it live within ~30 s.
+- **Never change a slug** on an existing post; `push` refuses to. Keep the legacyId (the post id).
+- **Ask before deleting** any entry, media file or relation in Strapi. **Standing exception: replaced images.**
+  When a refreshed cover or visual replaces an old one, `SP push` removes the old upload (backup to
+  `<draftDir>/_replaced-media/` first, never a file any post still uses). If the post is published and the live
+  version still shows the old file, it is kept as the rollback in `_replaced-media/pending.json`; after the new
+  version is published, run `SP prune-media "<draftDir>"`. `--keep-media` on push skips the cleanup.
+- **Never touch the Strapi server** (no ssh, no docker) and never change Strapi content types: that is the CMS
+  admin's job.
+- **Never print, paste or log** values from `.env`. **Preview links are the exception:** `SP preview <id>` prints the
+  Preview-button link (it carries the preview secret). Share it inside the company wherever a draft needs reviewing;
+  never send it outside the company.
+- Name people they/them unless their pronouns are known. "United Consulting" in prose, never "UCA".
+- No em dashes, British English, no exclamation marks.
+
+## 3. The batch workflow (one session, all state in files)
+
+A batch is 1 to ~10 posts done in one session. Everything an agent learns goes into files in the batch folder, so
+the chat only carries short summaries. If the session gets long or after a long pause, update `brief.md` →
+**Progress** and continue in a fresh session that reads `brief.md` first.
+
+**Batch folder** `<drafts>/<YYYY-MM-DD>-<batch-name>/`:
+```
+brief.md                 topics, reader, angles, decisions, editor feedback, Progress (from templates/batch-brief.md)
+research/<slug>.md       distilled research per post (the only research file the writer reads)
+research/raw/            fetched pages and search results (never pasted into chat)
+<slug>/                  draft dir: <id>.html + <id>.meta.json (id = Strapi legacyId)
+checks/<slug>.md         the judgement pass (Stage 3) and the visual critique (Stage 4)
+_<anything>/             backups and read-only copies (_model, _prev, _before-edits): qa and push skip them.
+                         A second copy of an id anywhere else makes qa and push stop.
+visuals/src/*.html       in-article visual sources (KEEP them)
+visuals/out/             rendered visuals
+covers.json, covers/     cover specs and renders
+captions.md              Stage 8
+```
+
+### Stage 0. Brief
+Copy `templates/batch-brief.md` to the batch folder and fill it from the request: topics, post type, series, reader,
+any must-include points. A title the requester gives is a **working title**: the final title, H2s and main phrase
+come from the research (Stage 1). Show the topic list with a one-line angle each and get one confirmation before
+research. Ids: `SP next-id` gives the first free id; number the batch's posts from there in order. Byline: the
+profile's `authorId` (First run), unless the user names another author (`SP authors`).
+
+### Stage 1. Research (topic → pain point → real queries → sources → distil)
+Method and source rules: playbook section 1. Per post:
+1. **Pain point.** What problem or worry puts this topic in the search bar? One sentence.
+2. **Real queries.** `node <skill>/scripts/research.mjs queries "<seed phrase>" -o research/raw/<slug>-queries.md`.
+3. **What already ranks decides the phrase.** `node <skill>/scripts/research.mjs ranking "<best candidate>" ["<second candidate>"] -o research/raw/<slug>-ranking.md` prints the phrasing the top pages share in their titles and headings, plus their style (share of question H2s, year in titles). Pick the **main search phrase** where the queries and the top pages agree, in their word order ("vietnam work permit", not our wording), and borrow their heading vocabulary for the H2s. Then the **missing angle**: the question their headings leave unanswered. 3-5 **FAQ questions** from the real question queries. Use Search Console data only if someone gives it (it then wins); never stop to ask for it. Competitor pages are studied for phrasing only, never cited or linked. **On a bot check** (common: the script search is often blocked), do not retry and never try to get past it: run your built-in web search for the same query, take the top 5-6 organic URLs, and run `research.mjs ranking --urls <url1> ... -o research/raw/<slug>-ranking.md` for the same heading and phrasing analysis. Short seeds (2-4 words) work best for `queries`; it appends, so run several seeds into one file.
+4. **Credible sources.** Government and legal texts, named news outlets, research authorities via their media coverage. `node <skill>/scripts/research.mjs fetch <url> research/raw/<slug>-<n>.txt` saves the page and prints a summary; read only the lines you need (a PDF is saved as `.pdf`: read it with your PDF tool; a "WARNING: block page" result is not a source). Every fact gets its link and date now. **Currency check:** for every law, decree or circular the post relies on, confirm it is still in force and not replaced (`references/vietnam-legal-sources.md`, "Currency check"): ranking pages and even this skill's references can lag a new rule by months, and an outdated rule sinks the post. Banned sources, the competitor ban and which institutions may be named (banks, portals): playbook section 1, `lib/competitors.json`.
+5. **Distil** into `research/<slug>.md` (max ~600 words): pain point, main search phrase (and the evidence for it), FAQ questions, the missing angle, the 5-10 points worth making, verified facts as `claim | source link | date`, the **related questions** readers search next (from the queries and the ranking pages' H2s, e.g. "which bank should I choose", "how much does it cost"): each gets an H2, H3 or FAQ answer, with typical ranges where exact figures vary ("varies" alone is not an answer); and the **visual plan**: the 1-3 messages worth drawing (the cost breakdown, the process, the comparison) with the figures each needs, so the writer puts those figures in the prose.
+
+### Stage 2. Write
+Read `references/model-post.md` once (a whole house-standard post: the moves to copy and its known flaws). Per post,
+straight to `<slug>/<id>.html` and `<slug>/<id>.meta.json` (format in section 5), following the style JSON exactly:
+hook then the answer within ~100 words (the main search phrase in the first paragraph), TL;DR, H2/H3 body (no "In
+this guide" list: the TOC is built on push), fully bold mid CTA, Conclusion, fully bold closing CTA, FAQ (section 7).
+Around 1,500-2,000 words without the FAQ, floor 1,350, more when the detail is needed. The TL;DR stays in the body.
+Do not echo the post into chat. **Markup:** copy the house HTML exactly; never invent tags or inline styles. Paragraphs,
+headings, lists, links, images, TL;DR and tables are in the style JSON `core.format_markup`; to see them in a real
+post, `SP pull "<batch>/_model" 5792` and read `5792.html` (the model post). **SEO and GEO:** the main phrase in the title, the first paragraph, at least one H2
+and the meta (style JSON `seo_geo_wording`); answer the query in the first ~100 words and in each FAQ answer's first
+sentence so AI answers can quote it; weave the phrase naturally with varied framings. Links: section 0 item 6
+(`servicePagePath` in meta too), sibling posts with bold anchors (never the same target twice in one H2 section,
+never itself), external links on the claim words. Then the humanizer pass: `node <skill>/scripts/ai-isms.mjs <slug>`
+and fix each flag per `references/ai-isms.md`, then `node <skill>/scripts/spacing.mjs <slug>`.
+
+### Stage 3. Check
+1. `node <skill>/scripts/qa.mjs <batchFolder>`: **FAIL** lines are house-rule breaks, fix them all. **look** lines point at likely trouble (set so the model posts barely trip them): read those spots. Everything qa checks is done; do not re-check it by eye.
+2. The judgement pass (playbook section 4, "How to run it"): the five checks, the reader gate and the judgement half of the style JSON `pre_ship_checklist`, as ONE read per post, written to `checks/<slug>.md`: per section one line quoting what the verdict rests on, full reasoning only where something fails. "Fine" without a quote is not a check. Three checks a weaker pass skips, each with its own line in the file: **(a) the worked example**: redo its arithmetic line by line, and check that its "good" and "bad" scenarios actually follow the post's own advice (the pilot's example contradicted its main tip); the visual that shows it must match; **(b) the "not X, but Y" contrast** at most twice in the post (count them, quote them); **(c) bold**: every H2 section has 1-2 bold phrases beyond links (qa points at the empty ones). After edits, re-check only the changed sections.
+3. Do not stop here: go on to Stage 4 (visuals) and Stage 5 step 1 (draft covers), then make ONE review message: the table (post, words, FK grade, main search phrase, open questions), `visuals/sheet.png` and `covers/contact-sheet.png`. Ask for all edits to text, visuals and cover wording in one reply, apply them in one pass, re-run `qa.mjs`, re-render only what changed.
+
+### Stage 4. In-article visuals (at least 1 per post, 2-3 when the content supports them)
+House language: `templates/viz-house.css` (Poppins headings, labels and figures, Roboto body, letter-spaced blue
+eyebrow labels, 42px logo with a blue accent bar, numbered steps on a thin rule, tinted callouts, navy takeaway band),
+from the design reference `references/design-reference-kickoff-plan.pdf`. Rules: style JSON `core.diagrams`,
+playbook section 5 and `references/visual-craft.md`. No "Source:" line (one short explainer or caveat line where it
+helps, "Every figure is an estimate, not a quote."). Size and shape are free: 613px is only the design width.
+Figures in caps units (`IDR 10BN`, `US$2M`). Wording verbatim from the post. A post without a visual is not done.
+0. **Shape first** (`visual-craft.md` section 1): five lines per visual in `checks/<slug>.md` (message, reader
+   question, shape, hero element, ending), from the research visual plan. Look at
+   `references/gallery/visuals-sheet.jpg` ONCE so the new set reads as a sibling of approved work; copy the language,
+   never a layout whose shape does not fit. If the `impeccable` design skill is installed, its `critique` and `polish`
+   references may deepen this pass; the house language still wins.
+1. Write each visual as `visuals/src/viz-<slug>-<what>.html` (613px wide design) linking the Google Fonts (Poppins
+   500-700, Roboto 400-700) and `{{SKILL}}/templates/viz-house.css`; the logo is
+   `<img src="{{SKILL}}/assets/uca-logo-horizontal.png">`. The renderer resolves `{{SKILL}}`. Start from the gallery
+   source closest in shape (`references/gallery/visuals/*.html`) and redesign the layout for your content.
+2. Render all at once: `node <skill>/scripts/render-viz.mjs "<batch>/visuals/src" "<batch>/visuals/out"` (3x,
+   lossless WebP; fails a file whose fonts or images did not load).
+3. Look ONCE: `node <skill>/scripts/contact-sheet.mjs "<batch>/visuals/sheet.png" <batch>/visuals/out/*.webp --cols 3`,
+   and score each visual on the 7-check critique (`visual-craft.md` section 4) into `checks/<slug>.md`. Ship at
+   12/14 with no 0; otherwise fix all in one batch, re-render, look once more, stop.
+   A revised visual already pushed needs a NEW file name (`-v2`): uploads are matched by name.
+4. Place them with the style JSON `format_markup.images` figure, **pointing at the local file by a path relative to
+   the draft dir**: `<img src="../visuals/out/viz-<name>.webp" alt="...">`. `push` uploads every local file the body
+   links to and rewrites the links to the CMS. Give each visual a unique, descriptive file name.
+
+### Stage 5. Covers
+Follow `references/covers.md` (its first section: one cover per post with its own backdrop unless the post is in a
+named series; match `references/gallery/covers-sheet.jpg`; the subject must read at thumbnail size). Find the photo
+with `node <skill>/scripts/find-photo.mjs search "<subject words>"` (free licences only, with the credit line), pick
+the one whose subject a stranger names in one second, and `find-photo.mjs get "<File:...>" research/raw/cover/<name>.jpg`
+(rejects broken downloads, prints brightness and the credit). Unsplash or Pexels are fine too. Daylight, no
+watermark, no faces as the subject. Record source, licence and credit in `brief.md`; a CC BY credit goes on the
+cover (`covers.md` "Credit"). Write `covers.json`, run `node <skill>/scripts/render-cover.mjs covers.json covers --draft`
+(it runs the geometry checks too: fix any FAIL, e.g. a tagline too wide, BEFORE showing it), put
+`covers/contact-sheet.png` in the Stage 3 review message for wording approval, then run it again without `--draft`. Name the WebP `Blog-Post-<slug>-cover-image.webp` and put it in meta `cover.source` with its `alt`.
+
+### Stage 6. Into Strapi (drafts)
+1. `SP push "<batch>" --dry`: per post, create or update, uploads, FAQ count, and for existing posts whether the body
+   changed. Fix any `!` line (missing local files) and any error (unknown author/category/tag id, slug clash).
+2. `SP push "<batch>"`: writes the drafts (TOC anchors built like the site, FAQ accordion → `faq[]` for FAQPage
+   schema, cover and body images uploaded, `modifiedDate` set on updates). It prints each entry's admin link.
+3. `SP audit <id> [id...]`: house rules on what Strapi now holds, plus no cover, FAQ without `faq[]`.
+4. **Look at it**: `SP preview <id>` gives the Preview link; open it and check title, TL;DR, images, both CTAs, FAQ
+   (first open, no jump). Use page-text tools for text checks and one small screenshot at most. If you cannot open
+   it, hand the link over instead.
+
+**Existing post (revise, retitle, add FAQ/images):** `SP pull "<batch>/<slug>" <id|slug>` writes `<id>.html` (TOC
+removed) and `<id>.meta.json` from the Strapi **draft**. If meta `_strapi.draftDiffersFromLive` is true, someone has
+unpublished edits: say so before overwriting. Edit, `spacing.mjs`, `qa.mjs`, then Stage 6. Patch, don't rewrite
+(section 6). A pull-then-push with no edits reports "content unchanged".
+
+### Stage 7. Hand back
+One message: what changed, the draft dir(s), each post's **preview link** (`SP preview <id>`) plus its admin link,
+`audit` result, open questions. Then **the editor reviews in Preview and publishes** (or names posts for
+`SP publish <id>`). After it is live (`https://www.unitedconsulting.asia/blog/<slug>/`, ~30 s after publishing):
+check each live URL and list them for whoever requests re-indexing in Google Search Console.
+
+### Stage 8. Hand-off pack (part of the hand-back)
+Run the **Export command** on the batch: covers to the user's export folder (after the last title change), one
+caption per post (`references/captions.md`: shape, emoji level, never the flag emoji, 10-12 hashtags, ~150-250
+words), captions in chat, a Word doc offered for 4+ posts.
+
+## 4. Keeping it cheap
+
+Cost is driven by the number of agent steps and by how much context is re-sent. So:
+- Use the scripts here instead of writing new ones. If a reusable script is truly missing, add it to
+  `<skill>/scripts/`, document it in section 8, and say so in the hand-back.
+- Raw pages, search results and renders go to files; read only the lines you need. Look at images through one
+  contact sheet, never one by one.
+- Batch tool calls; write each post in as few passes as possible; ask for all feedback in one message.
+- No review subagents per post. A subagent only for genuinely independent heavy research (the news scout lanes).
+
+## 5. Draft files
+
+`<id>.html` is the post body without the TOC (the TOC is built on push). `<id>.meta.json`:
+```json
+{ "id": 6630, "slug": "lowercase-hyphen-slug", "title": "Title With Year (2026 Guide)",
+  "seoTitle": "...(max 60)", "description": "...(140-158)", "focusKeyword": "one lowercase phrase",
+  "postType": "evergreen_guide", "series": "AI", "postDate": "2026-11-23T09:00:00+07:00",
+  "authorId": 11, "categoryIds": [1], "tagIds": [],
+  "excerpt": "", "cardExcerpt": "", "servicePagePath": "/our-services/<page>/",
+  "cover": { "source": "../covers/Blog-Post-<slug>-cover-image.webp", "alt": "..." } }
+```
+- `postType`: `evergreen_guide`, `service_pillar`, `legal_explainer`, `standalone`, `monday_news`.
+- `authorId`: a Strapi author legacyId from `SP authors`. Category 1 is the blog. Ids refer to Strapi `legacyId`;
+  push stops if one is missing.
+- New post: `slug, title, seoTitle, description, focusKeyword, postDate, authorId` are required. `excerpt` defaults to
+  the description. On updates, a field left out keeps what Strapi has. `cover.existing` (written by pull) means "keep
+  the current cover"; set `cover.source` only to replace it.
+- `postDate` is the date shown on the site and its place in lists.
+- `servicePagePath`: the post's main service page, any site path with a trailing slash. The site does not display it.
+- `exportLabel` (optional, local only): the series label for the cover file name in Stage 8 (`"AI 3"`, `"Legal 4"`).
+  Leave it out for one-off posts and Monday News.
+
+## 6. Post types and revisions
+
+Rules per type are in the style JSON `post_types` (evergreen guide, legal explainer, Monday News).
+
+**Revising an old post to the new rules**: patch, don't rewrite. Add the year to the title, fix the SEO
+title/description/focusKeyword (one main phrase, lowercase, not a comma list), add the service link and sibling
+links, bold both CTAs, add the FAQ, fix links and spacing, add a visual if it has none. Rewrite prose only where the
+editor asks or a rule demands it.
+
+**Monday News**: `references/news.md` (its rules win for news).
+
+**Unsure about the main search phrase?** Run `research.mjs ranking` on the two or three candidates and take the one
+the top pages and the queries share most; put the choice and its evidence in `research/<slug>.md`.
+
+## 7. FAQ block (after the closing CTA)
+
+```html
+<h2 class="wp-block-heading" style="margin: 0 0 14px;">Frequently Asked Questions</h2>
+<style>
+.uca-faq{margin:6px 0 18px;display:flex;flex-direction:column;gap:12px}
+.uca-faq-item{background:#fff;border:1px solid #dbe4f0;border-radius:14px;box-shadow:0 10px 24px -20px rgba(6,37,94,.35);transition:border-color .3s ease,box-shadow .3s ease}
+.uca-faq-item[open]{border-color:#004bac;box-shadow:0 14px 28px -22px rgba(6,37,94,.35)}
+.uca-faq-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;cursor:pointer;font-weight:600;font-size:17px;line-height:1.4;color:#06255e}
+.uca-faq-item summary::-webkit-details-marker{display:none}
+.uca-faq-item summary:hover{color:#004bac}
+.uca-faq-item .pm{position:relative;flex:none;width:16px;height:16px;color:#004bac}
+.uca-faq-item .pm::before,.uca-faq-item .pm::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2.2px;border-radius:2px;background:currentColor;transition:transform .35s ease}
+.uca-faq-item .pm::after{transform:rotate(90deg)}
+.uca-faq-item[open] .pm::after{transform:rotate(0)}
+.uca-faq-item .uca-faq-a{padding:0 20px 18px}
+.uca-faq-item .uca-faq-a p{margin:0;text-align:left}
+</style>
+<div class="uca-faq">
+<details class="uca-faq-item"><summary>Question people search?<span class="pm" aria-hidden="true"></span></summary><div class="uca-faq-a"><p>Answer in 2–4 sentences, answer first, at most one link.</p></div></details>
+</div>
+```
+`spacing.mjs` adds the spacer before the heading, `name="uca-faq"`, `open` on the first item, the no-glow focus
+styles and the fixed-height script. `push` turns the items into Strapi `faq[]`, which the site uses for FAQPage schema.
+
+## 8. Scripts
+
+| Script | Does |
+|---|---|
+| `scripts/doctor.mjs` | Setup check: node modules, browser, Python + Pillow + python-docx, `.env` keys present, profile, Strapi reachable |
+| `scripts/check-refs.mjs` | Skill integrity: every path the docs mention exists, no stale names. Run after editing the skill |
+| `SP next-id` | First free post id (Strapi legacyIds) |
+| `SP list [regex]` | Posts in Strapi (live or draft-only), newest first: id, date, slug, title. For sibling links and previous editions |
+| `SP authors` | Author legacyIds and names for `meta.authorId` |
+| `SP pull <dir> <id\|slug>...` | Strapi draft → `<id>.html` + `<id>.meta.json` |
+| `SP push <dir\|batch> [--dry] [--keep-media]` | Draft files → Strapi drafts (uploads cover and body images, TOC, faq[]); never publishes |
+| `SP audit <id\|slug>...` | House rules + Strapi checks on what Strapi holds |
+| `SP preview <id\|slug>... [--live]` | The Preview-button link (draft by default), for hand-backs and internal review |
+| `SP publish <id>...` | Publishes the named posts, only ids the editor named in the session; live in ~30 s |
+| `SP prune-media <draftDir> [name...]` | Deletes replaced media nothing references (backup first); no names = the rollback list |
+| `scripts/research.mjs` | `queries` (real search phrasing, appends), `ranking` (top pages' titles/headings + shared phrasing: picks the keyword; `--urls` for pages from your own web search after a bot check), `search` (compact results), `fetch` (page text to a file; PDFs saved as .pdf; warns on block pages) |
+| `scripts/find-photo.mjs` | Cover photos: `search` Wikimedia Commons (free licences, credit line), `get` a validated download with brightness |
+| `scripts/qa.mjs` | Draft checks: house rules + readability/flow pointers, over a draft or a whole batch folder |
+| `scripts/spacing.mjs` | Normalises spacing and upgrades the FAQ block in draft `.html` files |
+| `scripts/to-text.mjs` | Post HTML → compact Markdown: read a sibling or model post, or review a draft |
+| `scripts/ai-isms.mjs` | Humanizer check (vendored `avoid-ai-writing` detector) on each draft or a captions file |
+| `scripts/render-viz.mjs` | In-article visuals HTML → 3x lossless WebP |
+| `scripts/render-cover.mjs` | Covers from `templates/cover-template.html`, exports, checks, contact sheet |
+| `scripts/check_cover.py` | Cover geometry and series-identity checks (called by render-cover) |
+| `scripts/render-news-cover.mjs`, `scripts/build-news.py` | Monday News cover and markup builder (`references/news.md`) |
+| `scripts/contact-sheet.mjs` | Many images into one labelled sheet |
+| `scripts/gallery-add.mjs` | Adds an approved cover or visual to `references/gallery/`; `sheets` rebuilds the two gallery sheets |
+| `scripts/export.mjs covers <batch\|id\|slug>... --to <dir>` | Cover PNGs for posting, from a batch or straight from Strapi, house file names, never overwrites |
+| `scripts/captions-docx.py <captions.md> <out.docx>` | Bulk captions → Word doc (number, title, cover, caption; one post per page) |
+| `scripts/profile.mjs show\|set` | The user's profile (`.user.json`: name, authorId, exportDir); `show` says FIRST RUN when missing |
+| `SP author-add "<Full Name>"` | Creates a new author (after the user confirms they are not an existing one) |
+| `lib/rules.mjs` | The shared rule checks behind qa and audit (banned phrases come from the style JSON) |
+| `lib/competitors.json` | Competitor blocklist: qa/audit fail on it, research marks it. Add new competitors here |
+
+## 9. Improving this skill
+
+When a session teaches a lasting rule (the editor says "put this in the skill", or the same correction comes twice),
+propose the exact change in one line at the end of the hand-back and edit only after a yes. Put it where an agent will
+hit it (section 0, the matching stage, the style JSON or the playbook), dated, with the reason in a few words.
+One-off preferences for a single post stay in that batch's `brief.md`. Approved visuals and covers go into the
+gallery (`gallery-add.mjs`). Run `node <skill>/scripts/check-refs.mjs` after any edit. If the skill is shared
+through git, commit the change and tell the team.

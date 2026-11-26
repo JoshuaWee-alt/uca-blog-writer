@@ -1,0 +1,17 @@
+{
+  "name": "uca-blog-writer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "United Consulting blog writer skill: research, write, check, visuals, covers and Strapi drafts.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "sp": "tsx scripts/strapi.mts",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.0",
+    "sharp": "^0.34.5",
+    "tsx": "^4.23.15"
+  }
+}
