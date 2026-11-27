@@ -215,6 +215,16 @@
       "styling": "Dark grey left rule and light grey fill: border-left 4px solid #4B4B4B; background #F3F3F3; padding 18px 24px (10 Nov 2026).",
       "example": "**TL;DR** - AI improves productivity when it absorbs repetitive drafting, summarising, scheduling and data handling, which is where most small business workload hides. In admin, sales, human resources (HR) and operations, staff can recover several hours a week. Vietnamese businesses **already see results**, with 72% of local AI adopters reporting higher productivity. Start with one repetitive, low-risk task, keep people on review, then expand."
     },
+    "note_box": {
+      "when": "Guides that state dates, deadlines, processing times or fees (setup, compliance, licences, costs, legal steps). Not on macro or opinion posts with no timelines, and not in news (27 Nov 2026).",
+      "label": "'**Note -** ' (bold label, plain hyphen, like the TL;DR).",
+      "placement": "Directly below the TL;DR, nothing in between.",
+      "content": "Sets expectations without blaming anyone: the figures follow the law as written, practice can differ (province, completeness of the file, extra document requests), so treat timelines as the minimum and add a buffer. 2-3 sentences.",
+      "styling": "Green left rule and light green fill: border-left 4px solid #24703a; background #EEF5EF; padding 18px 24px, on the house justified paragraph.",
+      "example": "**Note -** Dates, timelines and fees in this guide follow the law as written. In practice, processing times vary by province and by how complete the file is, and offices often ask for extra documents before they accept one. Treat each timeline as the minimum, add a buffer, and keep a copy of every submission.",
+      "cost_variant": "**Note -** Fees and timelines in this guide follow the law as written, and market figures come from published reports. In practice, approval times vary by province and by how complete the file is, and quotes usually move with scope. Treat each figure as a guide, add a buffer, and get every quote in writing."
+    },
+    "sourcing_vs_practice": "State what the source says. Anything beyond the source (practice, typical quotes, usual timings) is framed as 'usually...' or 'most companies...' with a one-clause reason, never as a rule, and never pinned on a named office or firm (27 Nov 2026).",
     "ctas": {
       "count": "Exactly two mailto links per post: one mid-post, one closing.",
       "mid_post": {
@@ -294,6 +304,8 @@
       "images": "<figure class=\"wp-block-image size-large\" style=\"margin: 24px 0;\">: a little more air than text, no spacers around images. Only after a complete paragraph.",
       "links": "Internal: <a href=\"https://www.unitedconsulting.asia/blog/<slug>/\"><strong>anchor</strong></a>. External: plain <a href=\"...\">text</a>.",
       "tldr_style": "Add 'border-left: 4px solid #4B4B4B; background: #F3F3F3; padding: 18px 24px;' to the TL;DR paragraph's inline style.",
+      "note_box": "<p class=\"has-text-align-justified wp-block-paragraph\" style=\"text-align: justify; margin: 0 0 17px; border-left: 4px solid #24703a; background: #EEF5EF; padding: 18px 24px;\"><strong>Note -</strong> ...</p> directly after the TL;DR paragraph (core.note_box).",
+      "justify": "Every body paragraph uses the house justified paragraph (class has-text-align-justified, text-align: justify). Only FAQ answers are left-aligned. A bare <p class=\"wp-block-paragraph\"> in a pulled post is a defect to fix on revision.",
       "tables": "Comparison tables (side-by-side options, fees, timelines) use the plain house table, as in live post 6630: <figure class=\"wp-block-table\"><table><tbody><tr><th>Column</th><th>Column</th></tr><tr><td>...</td><td>...</td></tr></tbody></table></figure>. No inline styles, no <thead>, header cells in the first row as <th>; 2-4 columns, short cells, digits for figures; a link may sit in a cell (Note column). The site styles it. One sentence before the table says what it compares."
     },
     "faq": {
