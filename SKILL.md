@@ -215,6 +215,10 @@ straight to `<slug>/<id>.html` and `<slug>/<id>.meta.json` (format in section 5)
 hook then the answer within ~100 words (the main search phrase in the first paragraph), TL;DR, H2/H3 body (no "In
 this guide" list: the TOC is built on push), fully bold mid CTA, Conclusion, fully bold closing CTA, FAQ (section 7).
 Around 1,500-2,000 words without the FAQ, floor 1,350, more when the detail is needed. The TL;DR stays in the body.
+**Note box (27 Nov 2026):** any guide that states dates, deadlines, processing times or fees gets the green
+`**Note -**` box directly below the TL;DR (law as written vs practice; markup and wording in the style JSON
+`note_box`). Not on macro or opinion posts without timelines, not in news. **Sourcing vs practice:** write what the
+source says; anything beyond it is "usually..." with a one-clause reason, never a rule (style JSON `sourcing_vs_practice`).
 Do not echo the post into chat. **Markup:** copy the house HTML exactly; never invent tags or inline styles. Paragraphs,
 headings, lists, links, images, TL;DR and tables are in the style JSON `core.format_markup`; to see them in a real
 post, `SP pull "<batch>/_model" 5792` and read `5792.html` (the model post). **SEO and GEO:** the main phrase in the title, the first paragraph, at least one H2
@@ -276,10 +280,30 @@ cover (`covers.md` "Credit"). Write `covers.json`, run `node <skill>/scripts/ren
    (first open, no jump). Use page-text tools for text checks and one small screenshot at most. If you cannot open
    it, hand the link over instead.
 
-**Existing post (revise, retitle, add FAQ/images):** `SP pull "<batch>/<slug>" <id|slug>` writes `<id>.html` (TOC
-removed) and `<id>.meta.json` from the Strapi **draft**. If meta `_strapi.draftDiffersFromLive` is true, someone has
-unpublished edits: say so before overwriting. Edit, `spacing.mjs`, `qa.mjs`, then Stage 6. Patch, don't rewrite
-(section 6). A pull-then-push with no edits reports "content unchanged".
+**Existing post (revise, retitle, add FAQ/images):** first check whether it is live (`SP list <slug-regex>`) and say
+which path you take in one line. Draft-only posts follow the normal writing flow. **Live posts use the revision flow**
+(27 Nov 2026), which never touches the live page until the editor publishes:
+1. **Back up first:** `node <skill>/scripts/strapi-backup.mjs "<batch>/_backup-live-<date>" <id>...` (both versions,
+   live HTML, cover, `index.json`). Takes seconds; it is the undo button.
+2. **Who edited last:** compare the pulled post with the editor's notes before you plan. A post revised in the last
+   few days gets light edits only, and the hand-back asks whether it should stay as is.
+3. `SP pull "<batch>/<slug>" <id|slug>` writes `<id>.html` (TOC removed) and `<id>.meta.json` from the Strapi
+   **draft**. If meta `_strapi.draftDiffersFromLive` is true, someone has unpublished edits: stop and ask.
+4. Edit (patch, don't rewrite: section 6), `spacing.mjs`, `qa.mjs`, then Stage 6. `push` only writes the draft.
+   Empty `excerpt`/`cardExcerpt` in meta keep what Strapi has: set them from the new description when the old ones
+   are stale.
+5. **Change notes** (the green notes in the preview's Changes tab): write `<batch>/<id>.notes.json`, one entry per
+   change, `{ "quote": "<text exactly as it now reads in the draft>", "note": "<why, one short line>" }` (add
+   `"prefix"` if the quote occurs twice). Quote a short phrase from inside ONE element (no tags across it; avoid
+   curly apostrophes in quotes). Note the reason, not the old text: "Replaced outdated Decree 01/2021 with Decree
+   168/2025". After the push: `node <skill>/scripts/strapi-notes.mjs notes <id> "<batch>/<id>.notes.json" --dry`, then
+   without `--dry`. Notes are signed with the first name in the user's profile. A wrong note: `strapi-notes.mjs
+   delete <commentId>`. Reviewer comments: `strapi-notes.mjs list <id>` (JSON with quote and message), edit, push,
+   `strapi-notes.mjs resolve <commentId>`.
+6. **Prove live did not move:** compare each post's live `updatedAt` and title with the backup `index.json`.
+7. Hand back the preview links (`SP preview <id>`): a live post with a pending revision opens the **revision
+   preview** with Current / Changes / Future tabs, changes highlighted, notes and a comment column.
+A pull-then-push with no edits reports "content unchanged".
 
 ### Stage 7. Hand back
 One message: what changed, the draft dir(s), each post's **preview link** (`SP preview <id>`) plus its admin link,
@@ -301,6 +325,8 @@ Cost is driven by the number of agent steps and by how much context is re-sent. 
   contact sheet, never one by one.
 - Batch tool calls; write each post in as few passes as possible; ask for all feedback in one message.
 - No review subagents per post. A subagent only for genuinely independent heavy research (the news scout lanes).
+- **No parallel fan-outs for revision batches** (27 Nov 2026: 6 parallel agents on a 10-post revision used ~40% of a
+  usage window). Work post by post in one session; split a big batch across sessions instead.
 
 ## 5. Draft files
 
@@ -330,8 +356,10 @@ Rules per type are in the style JSON `post_types` (evergreen guide, legal explai
 
 **Revising an old post to the new rules**: patch, don't rewrite. Add the year to the title, fix the SEO
 title/description/focusKeyword (one main phrase, lowercase, not a comma list), add the service link and sibling
-links, bold both CTAs, add the FAQ, fix links and spacing, add a visual if it has none. Rewrite prose only where the
-editor asks or a rule demands it.
+links, bold both CTAs, add the TL;DR (and the note box under it when the post has timelines or fees), add the FAQ,
+fix links and spacing, justify body paragraphs, add a visual if it has none, and check every law, fee and figure is
+still current. Weave stray "Related guides" lists into the conclusion as sentences with bold anchors. Rewrite prose
+only where the editor asks or a rule demands it. The live-post steps (backup, change notes, live check) are in Stage 6.
 
 **Monday News**: `references/news.md` (its rules win for news).
 
@@ -378,6 +406,8 @@ styles and the fixed-height script. `push` turns the items into Strapi `faq[]`, 
 | `SP preview <id\|slug>... [--live]` | The Preview-button link (draft by default), for hand-backs and internal review |
 | `SP publish <id>...` | Publishes the named posts, only ids the editor named in the session; live in ~30 s |
 | `SP prune-media <draftDir> [name...]` | Deletes replaced media nothing references (backup first); no names = the rollback list |
+| `scripts/strapi-backup.mjs <outDir> <id>...` | Backup of live posts (published + draft JSON, live HTML, cover, `index.json`) before a revision |
+| `scripts/strapi-notes.mjs notes\|list\|resolve\|delete` | Change notes and reviewer comments on a live post's pending revision (needs `PREVIEW_SECRET`) |
 | `scripts/research.mjs` | `queries` (real search phrasing, appends), `ranking` (top pages' titles/headings + shared phrasing: picks the keyword; `--urls` for pages from your own web search after a bot check), `search` (compact results), `fetch` (page text to a file; PDFs saved as .pdf; warns on block pages) |
 | `scripts/find-photo.mjs` | Cover photos: `search` Wikimedia Commons (free licences, credit line), `get` a validated download with brightness |
 | `scripts/qa.mjs` | Draft checks: house rules + readability/flow pointers, over a draft or a whole batch folder |
