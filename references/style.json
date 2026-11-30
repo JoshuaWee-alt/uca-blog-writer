@@ -156,6 +156,7 @@
       ],
       "external_links_and_attribution": [
         "Attribution always ships with its hyperlink, and the link sits inside the sentence on the claim's natural words, house news style: 'Jensen Huang is <a href=\"...\">stepping down</a> as chief executive...'.",
+        "When the claim is a named instrument (decree, law, circular, resolution, official notice), the link sits on the instrument's own name: '<a href=\"...\">Decree 393/2026/ND-CP</a> takes effect on 5 December', not on the words after it (Joshua, 30 Nov 2026: a link on the following words reads as off-putting). Where the reader is told to act on a list, appendix or deadline, link the official document that holds it (agency notice PDF, vanban.chinhphu.vn text).",
         "Cut 'reported by X', 'according to X', '(Source: X)' and 'A study published by X found'. Keep the URL, drop the publisher name unless it adds credibility the reader needs (a government decree, a named research body).",
         "Long legal parentheticals get simplified: 'the <a href=\"...\">current rules</a> (Decree 254/2026) require every invoice as structured XML data', not a chain of decree and circular numbers.",
         "Stats carry the date and, where useful, the study author: 'A 2026 adoption study found that <a href=\"...\">26% of Vietnamese businesses</a>, around 245,000 firms, now use AI.'",

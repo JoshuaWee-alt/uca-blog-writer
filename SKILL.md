@@ -225,7 +225,7 @@ post, `SP pull "<batch>/_model" 5792` and read `5792.html` (the model post). **S
 and the meta (style JSON `seo_geo_wording`); answer the query in the first ~100 words and in each FAQ answer's first
 sentence so AI answers can quote it; weave the phrase naturally with varied framings. Links: section 0 item 6
 (`servicePagePath` in meta too), sibling posts with bold anchors (never the same target twice in one H2 section,
-never itself), external links on the claim words. Then the humanizer pass: `node <skill>/scripts/ai-isms.mjs <slug>`
+never itself), external links on the claim words (a decree, law or notice is linked on its own name, style JSON `external_links_and_attribution`). Then the humanizer pass: `node <skill>/scripts/ai-isms.mjs <slug>`
 and fix each flag per `references/ai-isms.md`, then `node <skill>/scripts/spacing.mjs <slug>`.
 
 ### Stage 3. Check
