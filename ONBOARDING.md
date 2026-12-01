@@ -61,6 +61,10 @@ Other commands: **"news"** (the weekly Monday News edition) and **"export"** (co
 any posts you want to share; a Word doc when there are many). Nothing goes live until the editor publishes it. Review the Preview link, then publish in the Strapi admin (or tell
 the agent "publish <id>").
 
+**Review rounds:** email the Preview link to your reviewer. They select text in it and comment (no account needed).
+When they are done, tell the agent "there are new comments, amend accordingly": it fixes the draft, replies on each
+comment saying what changed, and the reviewer closes or reopens each one on the same link.
+
 ## Keeping your copy up to date
 
 `git pull` in the skill folder. If you improve a rule, commit it and push (or open a pull request) so everyone gets it.

@@ -348,13 +348,28 @@ which path you take in one line. Draft-only posts follow the normal writing flow
    `"prefix"` if the quote occurs twice). Quote a short phrase from inside ONE element (no tags across it; avoid
    curly apostrophes in quotes). Note the reason, not the old text: "Replaced outdated Decree 01/2021 with Decree
    168/2025". After the push: `node <skill>/scripts/strapi-notes.mjs notes <id> "<batch>/<id>.notes.json" --dry`, then
-   without `--dry`. Notes are signed with the first name in the user's profile. A wrong note: `strapi-notes.mjs
-   delete <commentId>`. Reviewer comments: `strapi-notes.mjs list <id>` (JSON with quote and message), edit, push,
-   `strapi-notes.mjs resolve <commentId>`.
+   without `--dry`. Notes carry no name. A wrong note: `strapi-notes.mjs delete <commentId>`. Reviewer comments: see
+   **Review rounds** below.
 6. **Prove live did not move:** compare each post's live `updatedAt` and title with the backup `index.json`.
 7. Hand back the preview links (`SP preview <id>`): a live post with a pending revision opens the **revision
    preview** with Current / Changes / Future tabs, changes highlighted, notes and a comment column.
 A pull-then-push with no edits reports "content unchanged".
+
+**Review rounds (1 Dec 2026).** Every draft Preview link now has the comment column too (no tabs on a draft-only
+post), so the loop is the same for new posts and revisions:
+1. The writer emails the Preview link to the reviewer (no CMS account needed). The reviewer selects text and comments;
+   the name is asked once in their browser.
+2. "There are new comments" (with or without a post named): `node <skill>/scripts/strapi-notes.mjs inbox` lists posts
+   with comments waiting on the writer; `strapi-notes.mjs list <id>` gives each `quote`, the words around it and the
+   message. A reopened comment ends with a "Follow-up from <name>:" line: that line is what is still missing.
+3. Pull, find each quote, apply the comment as written (a word-for-word fix or a looser "along the lines of": the
+   reviewer's wording says which), `spacing.mjs`, `qa.mjs`, push, audit.
+4. `strapi-notes.mjs reply <commentId> "<what changed, or why not>"` for **every** comment, one short line ("Cut to two
+   sentences and led with the fine", "Kept: the decree number is the official one"). The card shows the reply and
+   the highlight turns dashed green (addressed). **Never `resolve`**: the reviewer closes or reopens replied comments.
+5. Hand back: how many comments were addressed, any you pushed back on, and the same Preview link for round 2.
+   Publishing the post clears the board.
+Change notes on a draft-only post only when the user asks for them (`notes ... --draft`).
 
 ### Stage 7. Hand back
 One message: what changed, the draft dir(s), each post's **preview link** (`SP preview <id>`) plus its admin link,
@@ -458,7 +473,7 @@ styles and the fixed-height script. `push` turns the items into Strapi `faq[]`, 
 | `SP publish <id>...` | Publishes the named posts, only ids the editor named in the session; live in ~30 s |
 | `SP prune-media <draftDir> [name...]` | Deletes replaced media nothing references (backup first); no names = the rollback list |
 | `scripts/strapi-backup.mjs <outDir> <id>...` | Backup of live posts (published + draft JSON, live HTML, cover, `index.json`) before a revision |
-| `scripts/strapi-notes.mjs notes\|list\|resolve\|delete` | Change notes and reviewer comments on a live post's pending revision (needs `PREVIEW_SECRET`) |
+| `scripts/strapi-notes.mjs notes\|inbox\|list\|reply\|resolve\|delete` | Change notes, reviewer comments and writer replies in the preview, drafts and revisions (needs `PREVIEW_SECRET`) |
 | `scripts/research.mjs` | `queries` (real search phrasing, appends), `ranking` (top pages' titles/headings + shared phrasing: picks the keyword; `--urls` for pages from your own web search after a bot check), `search` (compact results), `fetch` (page text to a file; PDFs saved as .pdf; warns on block pages) |
 | `scripts/find-photo.mjs` | Cover photos: `search` Wikimedia Commons (free licences, credit line), `get` a validated download with brightness |
 | `scripts/shape.mjs <draft.html> [siblings...]` | Sibling shape gate: H3 density, sentence length, numbered lists, internal links, bold per section, product name-drops, opening checks, vs 2-3 live siblings in `_model/` (or the house baseline). FAIL = restructure |
