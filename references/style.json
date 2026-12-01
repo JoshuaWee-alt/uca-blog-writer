@@ -57,7 +57,7 @@
         "Promise help, never deliverables or attestations: 'the AI services we provide can help you check X', never 'we check your X' or 'we ensure your compliance'. The reader stays the accountable party.",
         "A service mention follows from the reader's problem. It is one sentence, it comes after the useful content, and it never interrupts an explanation.",
         "No shopping frames: never hand the reader a vendor-evaluation kit ('when you talk to firms, ask...', 'ask for demos and references'). End such sections on a quality standard or a soft 'can help' line.",
-        "Never name or link service competitors, or vendors whose product the post teaches. The blocklist and the sourcing exceptions are in the Blogs Playbook."
+        "Never name or link direct competitors (firms selling what United Consulting sells to SMEs; blocklist lib/competitors.json). Tools and platforms (Odoo, Gmail, ChatGPT...) may be named neutrally, never pitched, preferably a few side by side; the Big 4 only as a source, never as who to hire (Ian, 1 Dec 2026; detail in the skill's references/preferences.md)."
       ]
     },
     "engagement": {

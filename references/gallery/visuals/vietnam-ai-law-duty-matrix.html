@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="{{SKILL}}/templates/viz-house.css">
+<style>
+body{width:680px}
+.mx{margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#fff}
+.row{display:grid;grid-template-columns:232px repeat(4,1fr);align-items:stretch}
+.row>div{padding:11px 8px;border-top:1px solid var(--rule)}
+.row>div+div{border-left:1px solid var(--rule);display:flex;align-items:center;justify-content:center;text-align:center}
+.head>div{border-top:none;background:var(--navy);color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;line-height:1.35;padding:12px 8px}
+.head>div:first-child{text-align:left}
+.head>div+div{border-left-color:#24406b}
+.sc .h{font-size:13.5px}
+.chip{display:inline-block;margin-top:5px;font-family:'Poppins',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;padding:2px 7px;border-radius:20px;background:var(--tint);color:var(--deep)}
+.chip.r{background:#f6dcd6;color:#9b2c17}
+.chip.m{background:#fbe9c6;color:#8a5a00}
+.chip.l{background:var(--gtint);color:var(--green)}
+.y,.n,.cn{font-family:'Poppins',sans-serif;font-weight:700;font-size:11px;letter-spacing:.4px;text-transform:uppercase;line-height:1.25}
+.y{color:#fff;background:var(--navy);border-radius:7px;padding:6px 8px}
+.y.g{background:var(--green)}
+.cn{color:#8a5a00;background:#fbe9c6;border-radius:7px;padding:6px 8px}
+.n{color:#9aa6b6;font-size:18px;font-weight:500}
+.zone>div{background:#f0f7f2}
+.zone2>div{background:#fff}
+.lbl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lbl>div{padding:12px 14px}
+.lbl .fig{font-size:24px;line-height:1}
+.lbl .t{font-size:12.5px;margin-top:5px;color:var(--ink)}
+.band{margin-top:14px}
+</style></head><body><div class="c">
+<div class="hd"><div class="logo"><img src="{{SKILL}}/assets/uca-logo-horizontal.png" alt="United Consulting"><i></i></div><div class="ctx">Vietnam AI Law<br>Duties by situation · 2027</div></div>
+<div class="sec"><div class="eb">What the law asks of you</div><div class="ttl">Using AI Means 3 Habits. <em>Building It Means a Filing.</em></div>
+<div class="lead">Your duties follow the role you play and the risk tier your system lands in, not the size of your company.</div></div>
+
+<div class="mx">
+<div class="row head"><div>Your situation</div><div>Avoid the 6 banned uses</div><div>Label or disclose AI</div><div>Risk file + MoST portal notice</div><div>Conformity assessment</div></div>
+<div class="row zone"><div class="sc"><div class="h">Staff draft emails and posts with AI assistants</div><span class="chip">Deployer / user</span> <span class="chip l">Low risk</span></div><div><span class="y g">Yes</span></div><div><span class="n">–</span></div><div><span class="n">–</span></div><div><span class="n">–</span></div></div>
+<div class="row zone"><div class="sc"><div class="h">AI voice or video of a real person in an ad</div><span class="chip">Deployer</span> <span class="chip l">Low risk</span></div><div><span class="y g">Yes</span></div><div><span class="y g">Visible label</span></div><div><span class="n">–</span></div><div><span class="n">–</span></div></div>
+<div class="row zone"><div class="sc"><div class="h">Chatbot that answers your customers</div><span class="chip">Deployer</span> <span class="chip l">Low</span> <span class="chip m">or medium</span></div><div><span class="y g">Yes</span></div><div><span class="y g">Say it is AI</span></div><div><span class="cn">If it steers buying</span></div><div><span class="n">–</span></div></div>
+<div class="row zone2"><div class="sc"><div class="h">You sell an AI feature under your own brand</div><span class="chip">Provider</span> <span class="chip m">Medium risk</span></div><div><span class="y">Yes</span></div><div><span class="y">Yes + marks</span></div><div><span class="y">Before launch</span></div><div><span class="n">–</span></div></div>
+<div class="row zone2"><div class="sc"><div class="h">Automated credit or exam scoring with no human review</div><span class="chip">Provider</span> <span class="chip r">High risk (listed)</span></div><div><span class="y">Yes</span></div><div><span class="y">Yes + marks</span></div><div><span class="y">Before launch</span></div><div><span class="y">Before launch</span></div></div>
+</div>
+
+<div class="lbl">
+<div class="gcard"><div class="cap" style="color:var(--green)">Green rows · most SMEs</div><div class="fig" style="color:var(--green)">No filing</div><div class="t">Stay off the banned list, label what could pass for real, keep a human on the final call.</div></div>
+<div class="tcard"><div class="cap" style="color:var(--blue)">White rows · builders and resellers</div><div class="fig">File first</div><div class="t">Classify before you ship. Medium and high-risk systems need the paperwork in place before go-live.</div></div>
+</div>
+<div class="band"><b>The surprise:</b> sell someone else’s model under your brand and the law treats you as the provider, with the filing duties that follow.</div>
+</div></body></html>
