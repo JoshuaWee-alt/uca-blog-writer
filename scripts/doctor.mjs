@@ -6,7 +6,7 @@
  */
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { SKILL, skillPath, env, browserPath, DRAFTS_DIR, EXPORT_DIR } from '../lib/config.mjs';
+import { SKILL, skillPath, env, ENV_FILE, browserPath, DRAFTS_DIR, EXPORT_DIR } from '../lib/config.mjs';
 
 let bad = 0;
 const ok = (m) => console.log('  ok   ' + m);
@@ -31,7 +31,7 @@ pv ? ok(`python + Pillow (${pv})`) : no(`python with Pillow not found (${py})`, 
 run(py, ['-c', 'import docx']) !== null ? ok('python-docx (bulk caption docs)') : ok('python-docx not installed (fine if your agent has its own Word tool; else pip install python-docx)');
 run('ffprobe', ['-version']) && run('ffmpeg', ['-version']) ? ok('ffmpeg + ffprobe') : no('ffmpeg/ffprobe not on PATH (cover checks need them)', 'winget install Gyan.FFmpeg  (macOS: brew install ffmpeg)');
 
-fs.existsSync(skillPath('.env')) || process.env.UCA_BLOG_ENV ? ok('.env found') : no('.env missing', 'copy .env.example to .env and fill it (ONBOARDING.md)');
+ENV_FILE ? ok(`.env found (${ENV_FILE})`) : no('.env missing', 'copy .env.example to .env in the skill folder and fill in the keys (ONBOARDING.md)');
 for (const k of ['STRAPI_URL', 'STRAPI_API_KEY', 'PREVIEW_SECRET']) {
   const has = k === 'STRAPI_API_KEY' ? (env.STRAPI_API_KEY || env.Strapi_API_Key) : env[k];
   has ? ok(`${k} set`) : no(`${k} not set in .env`, 'ask the CMS admin for it');

@@ -20,7 +20,7 @@ import { env as ENV, WEB_REPO } from '../lib/config.mjs';
 const REPO: string = WEB_REPO;
 const env: Record<string, string> = ENV;
 const BASE: string = env.STRAPI_URL?.replace(/\/$/, ''), TOKEN: string = env.STRAPI_API_KEY ?? env.Strapi_API_Key;
-if (!BASE || !TOKEN) throw new Error('STRAPI_URL / STRAPI_API_KEY missing in the skill .env (see ONBOARDING.md)');
+if (!BASE || !TOKEN) throw new Error('STRAPI_URL / STRAPI_API_KEY missing in .env (see ONBOARDING.md)');
 const TOC = { enabled: true, headingLevels: [1, 2, 3, 4, 5, 6] };
 const [cmd, ...rest] = process.argv.slice(2);
 const dry = rest.includes('--dry');

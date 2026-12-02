@@ -12,7 +12,8 @@ visuals and captions since 25 Nov 2026).
 2. **Every fact has a working link to a credible outlet or official source, with its date**, checked in this session.
    Allegations are framed as allegations with the subject's response.
 3. **Neutral news voice** (section 4). No sales lines in the body; one closing CTA.
-4. **Bolding is generous and precise** (section 4): the rule, the number, the date, the exact scope of an exclusion.
+4. **Easy to read, lightly bolded, linked where readers want more** (section 4): reading grade 6-9, plain
+   openings, 1-2 bolds per section, instruments linked on their names, official sources for the lists readers act on.
 5. **No visual unless the editor approves one** (section 5); a recommendation is flagged after the draft.
 6. **Cover** = the canon news cover with only the date line changed, `check_cover` ALL CHECKS PASS.
 7. **Strapi holds the draft** (`SP push`, `SP audit`), preview link handed over, cover exported
@@ -88,15 +89,41 @@ plus a sentence-case H3 implication question answered at once · Key Takeaways (
   touched" does not apply to news.
 - The closing CTA is the only promotional line, tailored to the week's themes.
 
-**Bolding: more, and precise** ("a bit more bolding ... not the whole sentence").
-- About 3-5 bold phrases per story section on top of link anchors: the rule, the number, the effective date and
-  **the exact scope of an exclusion or condition** ("it **does not cover companies formed through a merger,
-  consolidation, division or conversion**"). Never a whole sentence or paragraph, never inside a link, first
-  occurrence only.
-- **The opening is bolded too**: in the lead paragraph and the "Also this week:" paragraph, bold the lead's key fact
-  and each story named there, about 2-6 phrases in total ("a **3-year corporate income tax exemption from 2027**").
-  Linked words stay unbolded when the link is external.
-- Bold internal link anchors; never bold external links.
+**Readability: a newcomer gets it on first read** (the editor, 30 Nov 2026: the 30 Nov draft felt "too jargon-y and
+quite heavy to read"; the base skill's bar applies to news too).
+- Reading grade 6-9 on the qa line (`FK grade`); the 30 Nov edition went from 10.1 to 7.2 without losing a story.
+- Each story section opens with its plain point in one short sentence ("Some foreign founders will no longer need a
+  work permit."), then the detail.
+- One idea per sentence. Explain a technical term in everyday words the first time it appears, or drop it: "the
+  level many large funds require before they lend" for investment grade, "factory-gate price" for Ex-Works, "a
+  different four-digit customs code" for a change of HS heading.
+- Percentages over index points; a VND figure that matters gets a rough US$ conversion. Cut detail that does not
+  change what the reader does (every fuel grade: give diesel and "petrol fell slightly").
+- Three or more conditions, groups or tests become a list (bold lead phrase, then one or two plain sentences), not a
+  comma chain.
+- Give the context a reader acts on: the caps, the paperwork and the deadlines behind a rule ("Exempt does not mean
+  no paperwork", the 90-day short-term cap, the comment deadline). When outlets are thin, use the matching live
+  United Consulting guide (it cites the instrument) and link it. Never list what no source shows (the 11 WTO
+  sectors of Decree 393 were left out because the official PDF is a scan and no outlet lists them).
+
+**Bolding: light and precise** (the editor, 30 Nov 2026: "dial back on the bolding, just the opening alone feels too
+overwhelming"; replaces the 25 Nov "more bolding" rule).
+- The opening: at most 1-2 bold phrases across the lead and "Also this week:" paragraphs (the lead's key figure).
+- Story sections: about 1-2 bold phrases beyond link anchors: the one rule, number or deadline a skimmer must catch.
+  Never a whole sentence, never inside an external link, first occurrence only.
+- Bold internal link anchors; never bold external links. The headline list, Key Takeaways labels and the closing CTA
+  stay bold.
+
+**Links: where the reader wants more** (the editor, 30 Nov 2026).
+- **Link an instrument on its own name**: `<a>Decree 393/2026/ND-CP</a> takes effect...`, not on the words after it
+  ("placing the link on the words after that is a bit off-putting"). Same for laws, resolutions and notices.
+- **Every action in an H3 answer that names a list, document or deadline links to it**, at the official source where
+  one exists: the USTR Federal Register notice PDF for the exemption list, the decree text on vanban.chinhphu.vn
+  for an appendix (say "(in Vietnamese)"). Official pages: find them from the outlet's story or the agency's press
+  page; curl them (200, right content type) and check the PDF holds what you cite.
+- Before the hand-back, list every paragraph and bullet without a link and decide each one: a link, an internal
+  guide, or a reason to leave it (a guide we do not have yet is worth flagging as a future post). Curl every
+  external link in the final source for a 200.
 
 **Mechanics**: SKILL.md and style JSON rules hold: Full Form (ABBR) at first use across the whole post, digits for
 measures, no em dashes, no exclamation marks, British English, "United Consulting" in prose, allegations hedged,

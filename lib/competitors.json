@@ -1,4 +1,23 @@
 {
-  "_about": "Service competitors and vendor domains/names never named or linked in a UCA blog (Playbook section 1, competitor ban). Ported 18 Nov 2026 from the retired canon_lint.py. Lowercase tokens matched anywhere in a post's HTML or a search result URL. Add new ones here; qa.mjs, audit.mjs and research.mjs all read this file.",
-  "tokens": ["robertwalters", "michaelpage", "navigosgroup", "talentnetgroup", "adecco", "manpowergroup", "linksinternational", "hr2b", "jac-recruitment", "firstalliances", "deel.com", "remote.com", "oysterhr", "papayaglobal"]
+  "_about": "DIRECT competitors only: firms that sell what United Consulting sells to SMEs (company setup and corporate services, accounting/payroll/HR outsourcing, EOR, recruitment, licences and visas, SME consulting). Never named or linked. Tools and platforms (Odoo, Gmail, ChatGPT, banks) and the Big 4 are NOT here: they follow the naming judgement in references/preferences.md. `tokens`: lowercase substrings matched in HTML and URLs (domains); `names`: whole words, case-insensitive (brand names that are also word stems). qa.mjs, audit.mjs and research.mjs read this file. Add a competitor the first time anyone names one (Ian, 1 Dec 2026: InCorp).",
+  "tokens": [
+    "robertwalters",
+    "michaelpage",
+    "navigosgroup",
+    "talentnetgroup",
+    "adecco",
+    "manpowergroup",
+    "linksinternational",
+    "hr2b",
+    "jac-recruitment",
+    "firstalliances",
+    "deel.com",
+    "remote.com",
+    "oysterhr",
+    "papayaglobal",
+    "incorp.asia"
+  ],
+  "names": [
+    "InCorp"
+  ]
 }

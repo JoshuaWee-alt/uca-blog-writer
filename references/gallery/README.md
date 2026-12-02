@@ -45,7 +45,8 @@ Some of these predate the no-"Source:"-line rule (20 Nov 2026) and still show a 
 **Copy these first:** `vietnam-marketing-platform-jobs` (one pattern, ranked rows with data bars, carries the whole
 message; highlight rows show the recommendation), `pt-pma-registration-path` (cleanest structure: steps, risk
 comparison, band, right density), `vietnam-setup-cost-first-year-budget` (a concept turned into a worked example in
-numbers; copy the structure but end on the band).
+numbers; copy the structure but end on the band), `vietnam-ai-law-duty-matrix` (a taxonomy turned into *find yourself*:
+rows are real business situations, columns are duties, the reader reads across their own row; approved 1 Dec 2026).
 
 | File | Message | Layout | Watch out |
 |---|---|---|---|
@@ -56,6 +57,8 @@ numbers; copy the structure but end on the band).
 | vietnam-employee-benefits-required-vs-competitive | legal floor vs what wins talent | paired rows, floor-to-edge arrow, band | "+" glyphs in figure cells read as empty numbers: put a real figure or a word |
 | pt-pma-capital-vs-investment-plan | paid-up capital and the plan are different numbers | 2 figure cards, office x plan matrix, total band, lock-up steps, allowed/not pair | crowded, band mid-visual: split into two visuals or end on the band |
 | vietnam-marketing-first-test-cycle | run a small test cycle first | 5 steps, 3 rule cards, band | 3 equal cards with no hierarchy: give one the lead |
+| vietnam-ai-law-duty-matrix | using AI = 3 habits, building it = a filing | situation rows x duty columns, chip verdicts, green/white pair, band | replaced the rejected roles cards; keep row labels in the reader's words |
+| vietnam-ai-law-deadlines | rules already live, deadlines next | in-force rail (grey) + 4 dated cards with dates as heroes, fine + no-grace pair, band | the 'FIRST' badge marks the nearest date; keep 4 dates or fewer |
 | vietnam-new-laws-start-dates-2027 | when each law starts | stat row, dated vertical timeline with tags, who gets / who not, band | generic stat row; tallest visual |
 
 **Shared system (from `templates/viz-house.css`):** 613px canvas on `#f3f6fb`, padding 28/28/26. Header: 42px logo
@@ -64,3 +67,13 @@ tracking, blue) > title (Poppins 700 25px navy, one green `em` on the payoff phr
 apart, each eyebrow on a 1px rule. Gaps 10-12px, card radius 10px, padding 12-16px. Figures Poppins 700 19-30px, body
 12-13.5px, caps labels never under 9.5px. Green card = the recommended or required option. **The navy band is the last
 element** (one bold claim plus the reason); at most one short caveat line after it.
+
+## Rejected (`rejected/*.webp`, sheet `rejected-sheet.png`): look once, never copy
+
+Work that passed the old self-score (14/14) and was still turned down by the editor. The written tests in
+`visual-craft.md` section 4 exist because of these.
+
+| File | Why it was rejected (post 6635, 30 Nov 2026) | What replaced it |
+|---|---|---|
+| vietnam-ai-law-roles-cards | 4 equal cards, each restating one legal role's definition: explains the law, not the reader's case; fails the swap test (any "four types of X" topic fits) | `vietnam-ai-law-duty-matrix`: situations x duties |
+| vietnam-ai-law-tiers-ladder | a ladder of tier definitions; the reader still has to work out which rung they are on | the same matrix (tier shown as a chip on each situation) + `vietnam-ai-law-deadlines` |

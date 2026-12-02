@@ -11,7 +11,9 @@ its own cover, a caption, and a Strapi draft ready for the editor to publish.
 
 **Names used below.** `<skill>` = this folder (where this SKILL.md is). `<drafts>` = `UCA_DRAFTS_DIR` from
 `<skill>/.env` (default `~/UCA Blogs/Drafts`). **`SP`** = `npx --prefix "<skill>" tsx "<skill>/scripts/strapi.mts"`
-(the Strapi tool; runs from any folder). "The editor" = whoever reviews and publishes posts for the company: the
+(the Strapi tool; runs from any folder). **On Windows** pass every path to node and the scripts as `C:/Users/...`,
+never `/c/Users/...` (Git Bash style): node turns that into `C:\c\Users\...` and files land in the wrong place.
+"The editor" = whoever reviews and publishes posts for the company: the
 person who asked, unless they say someone else approves.
 
 ## Commands (what to do when the skill is called)
@@ -52,8 +54,9 @@ end to end; in short:
    parallel when the agent can spawn background agents, else one after another. Each returns a fact table with exact
    URLs and dates. Then verify every figure yourself in its source before it goes in.
 3. **Prioritise SME-first** (`news.md` section 3): laws and dated rules first, then trade and customs, costs, operations,
-   markets, global company stories last; frame each H2 around the business effect. Show the H2 order with one line on
-   why, and get one confirmation before writing the body.
+   markets, global company stories last; frame each H2 around the business effect. **The plan, the one stop:** the
+   H2 order with one line on why, dropped items, any visual recommendation, open flags. On "go", steps 4-5 run
+   through without stopping again.
 4. **Write** in the neutral news voice with the news bolding rules, build the markup, run `qa.mjs` (three news-format
    FAILs are expected), flag whether a visual is worth making.
 5. **Cover** (`render-news-cover.mjs`, date line only), **push** the draft, **audit**, **preview link**, then the
@@ -84,17 +87,60 @@ For posts written in this session or any post already in Strapi (by id or slug):
 
 ## Quick start: "write a blog on <title>"
 
-Do not ask for a brief. Run the stages in order with these defaults and stop for approval only twice:
-1. **Stage 0** (a few minutes): `SP next-id`, make the batch folder, fill `brief.md` from the title (post type from
-   the topic: a law or decree → `legal_explainer`; a how-to, cost or process question → `evergreen_guide`; reader =
-   founders and owners doing business in Vietnam; series = none unless `SP list <regex>` shows siblings in one).
-   Show the one-line angle and the working title. **Approval 1.**
-2. **Stages 1-5** without stopping: research decides the final title, main search phrase, H2s, FAQ and visual plan;
-   write; run the checks; make the visuals; draft the cover.
-3. **One review message** (Stage 3 step 3): summary table + visuals sheet + cover sheet. **Approval 2**, covering
-   all edits to text, visuals and cover wording.
-4. **Stages 5 (final), 6, 7, 8**: final cover, push the draft, audit, preview link, cover export, caption. Never
-   publish unless the editor says so.
+Do not ask for a brief. **Plan, stop once, then write in one go** (1 Dec 2026; replaces the two-approval flow,
+which stalled agents whose approval stops went unseen):
+1. **Stage 0 + Stage 1 without stopping**: `SP next-id`, batch folder, `brief.md` (**the ask** copied word for word
+   from the requester; **the reader's intent**, curious / deciding / stuck / must comply, style JSON
+   `core.reader.intents`; post type from the topic: a law or decree → `legal_explainer`; anything else →
+   `evergreen_guide` with its shape, problem / options / thesis, style JSON `post_types.evergreen_guide.shapes`;
+   series from `SP list <regex>`), pull 2-3 siblings into `_model/` (Stage 0), research.
+2. **The plan: the ONE stop.** One message, also written to `brief.md` → Plan:
+   - **your ask → my angle** in two lines: the reader and what they should walk away knowing, as the requester put
+     it, then the angle and shape you chose. If the angle moves away from the ask (a ranking gap, a legal hook),
+     say so and why. The requester's goal beats a ranking gap (2 Dec 2026, post 6636);
+   - final title, slug, main search phrase + the evidence (queries and what the top 5+ pages share, one line);
+   - the H2/H3 outline as the reader's questions, with the shape targets from the siblings (`shape.mjs` table);
+   - the opening in one line (hook type from the reader's intent, and the reason a reader keeps going after two
+     sentences) and the worked example in one line;
+   - the visual plan: each visual's **Job** line (`references/visual-craft.md` section 0);
+   - cover headline, pivot word and tagline;
+   - links planned (service pages, siblings), open questions, and one optional line: "If you have a Search Console
+     export for this topic, attach it and I'll use it; otherwise I'll go on the ranking evidence."
+   If the requester said "no stops" / "just run it", skip the stop and record the plan in `brief.md` only. **Never
+   skip it** when the requester asked to clarify or align, or when your angle moves away from the ask: "draft and
+   show me" is not "no stops".
+3. **On "go": Stages 2-6 without stopping**: write, check (qa, shape, judgement pass), visuals, final cover (no
+   separate wording round: it was in the plan), push the **draft**, audit. A Strapi draft is invisible to readers,
+   so the review happens on the Preview link, not before the push.
+4. **Hand back** (Stages 7-8): preview link, the review table, visuals and cover sheets, the 3-reader quotes for
+   each visual, cover export, caption. The editor's edits come back as one round: apply, re-run qa + shape, push
+   again. Never publish unless the editor says so.
+
+## 0a. Quality that does not depend on the model (1 Dec 2026)
+
+This skill must give the same quality on a strong model and a cheap one. Learned on post 6635 (Vietnam AI law): a
+cheaper model passed qa, the AI-isms detector (score 1) and its own visual score (14/14), and the post still needed a
+full rebuild; the first rebuild fixed the sentences but kept the wrong shape and was also turned down. Rule checks
+catch broken rules, not a post that reads worse than its siblings. So every run clears these gates, and each leaves
+evidence a reviewer can check without trusting the agent:
+
+| Gate | Evidence (written to `checks/<slug>.md` unless noted) |
+|---|---|
+| **Sibling shape**: the draft has the shape of 2-3 live posts it sits beside | `node <skill>/scripts/shape.mjs <draft> "<batch>/_model"`: no FAIL; each `look` line answered in one line |
+| **Fits the ask**: the post serves the reader and goal in `brief.md` → the ask, in the order that reader cares about (a curious owner gets options and trade-offs first, not the law) | one line: the ask, and the H2 that answers it first |
+| **Opening**: hook type chosen from the reader's intent (style JSON `core.reader.intents`, `hook_then_answer`), "you/your" in it, 30-60 words, no law or decree number before the second paragraph (legal stake-first hooks excepted), the main phrase in the first paragraph worded naturally; a scene, when used, comes back later | the opening quoted + hook type + why the reader reads sentence three |
+| **Curiosity test**: title + opening + H2s alone, read as the brief's reader: they keep reading after two sentences and learn something new before the first H2 | the new thing they learn, quoted |
+| **Headings as reader questions**: H2s carry the main phrase where natural, H3s are the next questions a reader asks (service H3s under "How United Consulting Can Help" may be labels) | `shape.mjs` H3 density + label check |
+| **Naming**: no direct competitor named or linked; tools and platforms named neutrally, a few side by side rather than one pitched; Big 4 only as a source (`references/preferences.md`) | qa FAIL on `lib/competitors.json`; `shape.mjs` look on a lone AI tool |
+| **Every visual has a job** and passes the 3-reader, swap and rejected-sheet tests | `visual-craft.md` sections 0 and 4: the Job line + the 3 quotes |
+| **Before vs after a sibling**: the first 150 words and one middle section read side by side with a sibling's | one line: "reads like a sibling / weaker because..." and the fix |
+
+Gates check form; a post can pass all of them and still answer the wrong question (6636 did). The first two rows
+are the ones that catch that, so write them before the others. When a gate fails, fix the shape first (split
+sections into question H3s, rebuild the opening, turn a
+taxonomy visual into a *find yourself* view). Do not polish sentences inside the wrong structure. **Taking over
+another agent's draft**: run `shape.mjs` on it first; with 2 or more FAILs, rebuild from the outline instead of
+editing it.
 
 A Monday News edition follows `references/news.md` instead of stages 1, 4 and 5.
 
@@ -124,7 +170,12 @@ below is true when you read the post the way a newcomer would. Each line came ba
    `/compliance-licensing-permits/` (visas, work permits, licences, tax), `/marketing-strategy-campaigns/`,
    `/our-services/sales-audit-consulting/`, `/our-services/ai-services/`, `/supply-chain-sourcing-advisory/`,
    `/business-health-check/` (all on `https://www.unitedconsulting.asia`; check each returns 200 before linking, the
-   list can change). Plus at least 4 live sibling posts (`SP list`). Bold, varied signposts.
+   list can change). Plus at least 4 live sibling posts (`SP list`). Bold, varied signposts. Each link sits on words
+   that already say something useful where the topic comes up; never a sentence written only to carry links
+   (2 Dec 2026). "Touches" means the post discusses that service's work; a page the topic does not touch is not
+   linked. A touched page with no natural place in the body goes in "How United Consulting Can Help" (its own H3
+   or one plain line). Trial tell: "Where a licence decides what your systems record, the **compliance,
+   licensing and permits** rules set the standard" says nothing and mislabels a service page as rules.
    **Opening section:** the part before the first H2 (hook, intro, TL;DR) carries 2-3 links: at least 2 internal
    (service page or sibling post, bold) and at least 1 external source on its claim words. qa/audit FAIL without them
    (Monday News exempt). Partner or third-party links go to articles, never service or CTA pages, and never to a page
@@ -146,9 +197,11 @@ below is true when you read the post the way a newcomer would. Each line came ba
 | AI-writing tells and how to fix each flag | `references/ai-isms.md` | After the detector runs |
 | Vietnam legal sources map | `references/vietnam-legal-sources.md` | Legal or regulatory topics |
 | Visual thinking: shape, craft floor, slop tells, critique score | `references/visual-craft.md` | Visual stage, before the first visual |
-| Approved covers and visuals to match (annotated) | `references/gallery/README.md` + `covers-sheet.jpg`, `visuals-sheet.jpg` | Cover and visual stages: one look each |
+| Approved covers and visuals to match (annotated), and rejected work not to copy | `references/gallery/README.md` + `covers-sheet.jpg`, `visuals-sheet.jpg`, `rejected-sheet.png` | Cover and visual stages: one look each |
+| 2-3 live sibling posts (same series or post type): the shape to match | `SP pull "<batch>/_model" <id>...`, read with `to-text.mjs` | Stage 0, before the plan |
 | Cover house system | `references/covers.md` | Cover stage |
 | Captions | `references/captions.md` (news: `caption-news.md`) | Stage 8 |
+| What the editors like, learned from feedback (naming companies and tools, Watching list) | `references/preferences.md` | Start of every run; feedback is sorted into it (its top table) |
 | Monday News edition | `references/news.md` (+ `scout-lanes.md`) | News only |
 
 The style JSON wins on writing and markup; this file wins on how a post gets onto the site. The editor's direct
@@ -197,27 +250,42 @@ captions.md              Stage 8
 ### Stage 0. Brief
 Copy `templates/batch-brief.md` to the batch folder and fill it from the request: topics, post type, series, reader,
 any must-include points. A title the requester gives is a **working title**: the final title, H2s and main phrase
-come from the research (Stage 1). Show the topic list with a one-line angle each and get one confirmation before
-research. Ids: `SP next-id` gives the first free id; number the batch's posts from there in order. Byline: the
+come from the research (Stage 1). Do not stop here: the angle goes into the plan (Quick start step 2), after
+research; ask up front only when the topic itself is unclear. **Siblings (1 Dec 2026):** pull 2-3 live posts the new
+one will sit beside into `_model/` (same series first, else the same post type: `SP list <regex>`,
+`SP pull "<batch>/_model" <id>...`) and run `shape.mjs` on one against the others to see the targets. These, not only
+`references/model-post.md`, set the shape. Ids: `SP next-id` gives the first free id; number the batch's posts from there in order. Byline: the
 profile's `authorId` (First run), unless the user names another author (`SP authors`).
 
 ### Stage 1. Research (topic → pain point → real queries → sources → distil)
 Method and source rules: playbook section 1. Per post:
-1. **Pain point.** What problem or worry puts this topic in the search bar? One sentence.
+1. **Pain point and intent.** What problem, worry or curiosity puts this topic in the search bar, and which intent
+   is it (curious / deciding / stuck / must comply)? One sentence each. When the requester described the reader,
+   their description wins.
 2. **Real queries.** `node <skill>/scripts/research.mjs queries "<seed phrase>" -o research/raw/<slug>-queries.md`.
-3. **What already ranks decides the phrase.** `node <skill>/scripts/research.mjs ranking "<best candidate>" ["<second candidate>"] -o research/raw/<slug>-ranking.md` prints the phrasing the top pages share in their titles and headings, plus their style (share of question H2s, year in titles). Pick the **main search phrase** where the queries and the top pages agree, in their word order ("vietnam work permit", not our wording), and borrow their heading vocabulary for the H2s. Then the **missing angle**: the question their headings leave unanswered. 3-5 **FAQ questions** from the real question queries. Use Search Console data only if someone gives it (it then wins); never stop to ask for it. Competitor pages are studied for phrasing only, never cited or linked. **On a bot check** (common: the script search is often blocked), do not retry and never try to get past it: run your built-in web search for the same query, take the top 5-6 organic URLs, and run `research.mjs ranking --urls <url1> ... -o research/raw/<slug>-ranking.md` for the same heading and phrasing analysis. Short seeds (2-4 words) work best for `queries`; it appends, so run several seeds into one file.
+3. **What already ranks decides the phrase.** `node <skill>/scripts/research.mjs ranking "<best candidate>" ["<second candidate>"] -o research/raw/<slug>-ranking.md` prints the phrasing the top pages share in their titles and headings, plus their style (share of question H2s, year in titles). Pick the **main search phrase** where the queries and the top pages agree, in their word order ("vietnam work permit", not our wording), and borrow their heading vocabulary for the H2s. **Can we rank for it, and does it match the reader?** When the top pages are all global brands or roundups (Shopify, NerdWallet, Forbes) and none is about Vietnam, prefer the Vietnam or audience variant people also search ("business software for SMEs in Vietnam" over "tools to start a business"), and make sure the phrase fits the reader in the ask, not only the head term (2 Dec 2026). Then the **missing angle**: the question their headings leave unanswered, which must serve the ask; a gap that pulls the post away from the requester's reader goes in the plan as an option, not a decision. 3-5 **FAQ questions** from the real question queries. **Search Console:** never stop the run for it; the plan offers it in one optional line. If the requester attaches an export (Queries / Pages CSV), it wins: take the queries with impressions for this topic, and for a revision the queries the page already ranks 5-20 for. **Minimum evidence before the plan:** the ranking file holds at least 5 real pages (titles + H2s); an empty or blocked ranking file is not evidence, use the bot-check route below. Competitor pages are studied for phrasing only, never cited or linked. **On a bot check** (common: the script search is often blocked), do not retry and never try to get past it: run your built-in web search for the same query, take the top 5-6 organic URLs, and run `research.mjs ranking --urls <url1> ... -o research/raw/<slug>-ranking.md` for the same heading and phrasing analysis. Short seeds (2-4 words) work best for `queries`; it appends, so run several seeds into one file.
 4. **Credible sources.** Government and legal texts, named news outlets, research authorities via their media coverage. `node <skill>/scripts/research.mjs fetch <url> research/raw/<slug>-<n>.txt` saves the page and prints a summary; read only the lines you need (a PDF is saved as `.pdf`: read it with your PDF tool; a "WARNING: block page" result is not a source). Every fact gets its link and date now. **Currency check:** for every law, decree or circular the post relies on, confirm it is still in force and not replaced (`references/vietnam-legal-sources.md`, "Currency check"): ranking pages and even this skill's references can lag a new rule by months, and an outdated rule sinks the post. Banned sources, the competitor ban and which institutions may be named (banks, portals): playbook section 1, `lib/competitors.json`.
 5. **Distil** into `research/<slug>.md` (max ~600 words): pain point, main search phrase (and the evidence for it), FAQ questions, the missing angle, the 5-10 points worth making, verified facts as `claim | source link | date`, the **related questions** readers search next (from the queries and the ranking pages' H2s, e.g. "which bank should I choose", "how much does it cost"): each gets an H2, H3 or FAQ answer, with typical ranges where exact figures vary ("varies" alone is not an answer); and the **visual plan**: the 1-3 messages worth drawing (the cost breakdown, the process, the comparison) with the figures each needs, so the writer puts those figures in the prose.
 
 ### Stage 2. Write
-Read `references/model-post.md` once (a whole house-standard post: the moves to copy and its known flaws). Per post,
+Read `references/model-post.md` once (a whole house-standard post: the moves to copy and its known flaws) and the
+siblings in `_model/` with `to-text.mjs` (their opening and one middle section are enough).
+**Write from the approved outline, in this order** (1 Dec 2026; models that write top to bottom from research notes
+drift into encyclopedia structure):
+1. The opening (section 0a gate: the hook type the plan named), then the plain answer within ~100 words, then TL;DR.
+2. Each H2 as a reader question; under it, the plain answer in the first sentence, then H3s for the next questions.
+   Ordered actions and checklists go in `<ol>`; definitions and categories go in prose or a table, not card lists.
+3. The worked example, built on the opening's scene (the callback).
+4. "How United Consulting Can Help" with one H3 per concrete service, Conclusion, CTAs, FAQ.
+Short sentences: one idea each, average under ~16 words (`shape.mjs` measures it). Per post,
 straight to `<slug>/<id>.html` and `<slug>/<id>.meta.json` (format in section 5), following the style JSON exactly:
 hook then the answer within ~100 words (the main search phrase in the first paragraph), TL;DR, H2/H3 body (no "In
 this guide" list: the TOC is built on push), fully bold mid CTA, Conclusion, fully bold closing CTA, FAQ (section 7).
 Around 1,500-2,000 words without the FAQ, floor 1,350, more when the detail is needed. The TL;DR stays in the body.
 **Note box (27 Nov 2026):** any guide that states dates, deadlines, processing times or fees gets the green
 `**Note -**` box directly below the TL;DR (law as written vs practice; markup and wording in the style JSON
-`note_box`). Not on macro or opinion posts without timelines, not in news. **Sourcing vs practice:** write what the
+`note_box`). Not on macro or opinion posts without timelines, not in news, and not for vendor or market prices
+alone (software, tools): one caveat line under the price table does that job (2 Dec 2026). **Sourcing vs practice:** write what the
 source says; anything beyond it is "usually..." with a one-clause reason, never a rule (style JSON `sourcing_vs_practice`).
 Do not echo the post into chat. **Markup:** copy the house HTML exactly; never invent tags or inline styles. Paragraphs,
 headings, lists, links, images, TL;DR and tables are in the style JSON `core.format_markup`; to see them in a real
@@ -225,13 +293,18 @@ post, `SP pull "<batch>/_model" 5792` and read `5792.html` (the model post). **S
 and the meta (style JSON `seo_geo_wording`); answer the query in the first ~100 words and in each FAQ answer's first
 sentence so AI answers can quote it; weave the phrase naturally with varied framings. Links: section 0 item 6
 (`servicePagePath` in meta too), sibling posts with bold anchors (never the same target twice in one H2 section,
-never itself), external links on the claim words. Then the humanizer pass: `node <skill>/scripts/ai-isms.mjs <slug>`
+never itself), external links on the claim words (a decree, law or notice is linked on its own name, style JSON `external_links_and_attribution`). Then the humanizer pass: `node <skill>/scripts/ai-isms.mjs <slug>`
 and fix each flag per `references/ai-isms.md`, then `node <skill>/scripts/spacing.mjs <slug>`.
 
 ### Stage 3. Check
 1. `node <skill>/scripts/qa.mjs <batchFolder>`: **FAIL** lines are house-rule breaks, fix them all. **look** lines point at likely trouble (set so the model posts barely trip them): read those spots. Everything qa checks is done; do not re-check it by eye.
-2. The judgement pass (playbook section 4, "How to run it"): the five checks, the reader gate and the judgement half of the style JSON `pre_ship_checklist`, as ONE read per post, written to `checks/<slug>.md`: per section one line quoting what the verdict rests on, full reasoning only where something fails. "Fine" without a quote is not a check. Three checks a weaker pass skips, each with its own line in the file: **(a) the worked example**: redo its arithmetic line by line, and check that its "good" and "bad" scenarios actually follow the post's own advice (the pilot's example contradicted its main tip); the visual that shows it must match; **(b) the "not X, but Y" contrast** at most twice in the post (count them, quote them); **(c) bold**: every H2 section has 1-2 bold phrases beyond links (qa points at the empty ones). After edits, re-check only the changed sections.
-3. Do not stop here: go on to Stage 4 (visuals) and Stage 5 step 1 (draft covers), then make ONE review message: the table (post, words, FK grade, main search phrase, open questions), `visuals/sheet.png` and `covers/contact-sheet.png`. Ask for all edits to text, visuals and cover wording in one reply, apply them in one pass, re-run `qa.mjs`, re-render only what changed.
+2. The judgement pass (playbook section 4, "How to run it"): the five checks, the reader gate and the judgement half of the style JSON `pre_ship_checklist`, as ONE read per post, written to `checks/<slug>.md`: per section one line quoting what the verdict rests on, full reasoning only where something fails. "Fine" without a quote is not a check. Three checks a weaker pass skips, each with its own line in the file: **(a) the worked example**: redo its arithmetic line by line, and check that its "good" and "bad" scenarios actually follow the post's own advice (the pilot's example contradicted its main tip); the visual that shows it must match; every number the hook, TL;DR, example and conclusion share must agree
+("three are enough" in the hook vs "buy the first two" in the TL;DR is a defect); **(b) the "not X, but Y" contrast** at most twice in the post (count them, quote them); **(c) bold**: every H2 section has 1-2 bold phrases beyond links (qa points at the empty ones); **(d) rhythm**:
+count the H2 sections built mainly on a bullet list and quote the count. More than half is a defect (options
+guides drift into list after list): turn some into a table, a short prose comparison, a decision test or the
+worked example. After edits, re-check only the changed sections.
+3. `node <skill>/scripts/shape.mjs <slug>/<id>.html "<batch>/_model"` and the rest of the section 0a gates. Fix FAILs by restructuring (section 0a), then re-run qa and shape once.
+4. Do not stop here (one stop only, the plan): go on to Stage 4, Stage 5 and Stage 6 (push the draft). The review table (post, words, FK grade, main search phrase, shape verdict, open questions), `visuals/sheet.png`, `covers/contact-sheet.png` and the 3-reader quotes go in the hand-back with the Preview link. Edits come back in one reply: apply them in one pass, re-run `qa.mjs` and `shape.mjs`, re-render only what changed, push again.
 
 ### Stage 4. In-article visuals (at least 1 per post, 2-3 when the content supports them)
 House language: `templates/viz-house.css` (Poppins headings, labels and figures, Roboto body, letter-spaced blue
@@ -240,11 +313,13 @@ from the design reference `references/design-reference-kickoff-plan.pdf`. Rules:
 playbook section 5 and `references/visual-craft.md`. No "Source:" line (one short explainer or caveat line where it
 helps, "Every figure is an estimate, not a quote."). Size and shape are free: 613px is only the design width.
 Figures in caps units (`IDR 10BN`, `US$2M`). Wording verbatim from the post. A post without a visual is not done.
-0. **Shape first** (`visual-craft.md` section 1): five lines per visual in `checks/<slug>.md` (message, reader
-   question, shape, hero element, ending), from the research visual plan. Look at
-   `references/gallery/visuals-sheet.jpg` ONCE so the new set reads as a sibling of approved work; copy the language,
-   never a layout whose shape does not fit. If the `impeccable` design skill is installed, its `critique` and `polish`
-   references may deepen this pass; the house language still wins.
+0. **Job, then shape** (`visual-craft.md` sections 0-1, 1 Dec 2026): each candidate message must pass one job test
+   (find yourself, order/time, compare, size, calculation) or it is not drawn; a taxonomy (roles, tiers, types) is
+   crossed with real reader situations or left in prose. Then six lines per visual in `checks/<slug>.md` (job,
+   message, reader question, shape, hero element, ending), from the approved plan. Look at
+   `references/gallery/visuals-sheet.jpg` and `rejected-sheet.png` ONCE so the new set reads as a sibling of approved
+   work and unlike the rejected; copy the language, never a layout whose shape does not fit. The optional
+   `impeccable` pass is in `visual-craft.md` section 4; the house language still wins.
 1. Write each visual as `visuals/src/viz-<slug>-<what>.html` (613px wide design) linking the Google Fonts (Poppins
    500-700, Roboto 400-700) and `{{SKILL}}/templates/viz-house.css`; the logo is
    `<img src="{{SKILL}}/assets/uca-logo-horizontal.png">`. The renderer resolves `{{SKILL}}`. Start from the gallery
@@ -252,8 +327,9 @@ Figures in caps units (`IDR 10BN`, `US$2M`). Wording verbatim from the post. A p
 2. Render all at once: `node <skill>/scripts/render-viz.mjs "<batch>/visuals/src" "<batch>/visuals/out"` (3x,
    lossless WebP; fails a file whose fonts or images did not load).
 3. Look ONCE: `node <skill>/scripts/contact-sheet.mjs "<batch>/visuals/sheet.png" <batch>/visuals/out/*.webp --cols 3`,
-   and score each visual on the 7-check critique (`visual-craft.md` section 4) into `checks/<slug>.md`. Ship at
-   12/14 with no 0; otherwise fix all in one batch, re-render, look once more, stop.
+   then the written tests (3-reader, swap, rejected-sheet) and the 7-check score (`visual-craft.md` section 4) into
+   `checks/<slug>.md`. Ship at 12/14 with no 0 and all three tests passed; otherwise fix all in one batch,
+   re-render, look once more, stop.
    A revised visual already pushed needs a NEW file name (`-v2`): uploads are matched by name.
 4. Place them with the style JSON `format_markup.images` figure, **pointing at the local file by a path relative to
    the draft dir**: `<img src="../visuals/out/viz-<name>.webp" alt="...">`. `push` uploads every local file the body
@@ -267,8 +343,9 @@ the one whose subject a stranger names in one second, and `find-photo.mjs get "<
 (rejects broken downloads, prints brightness and the credit). Unsplash or Pexels are fine too. Daylight, no
 watermark, no faces as the subject. Record source, licence and credit in `brief.md`; a CC BY credit goes on the
 cover (`covers.md` "Credit"). Write `covers.json`, run `node <skill>/scripts/render-cover.mjs covers.json covers --draft`
-(it runs the geometry checks too: fix any FAIL, e.g. a tagline too wide, BEFORE showing it), put
-`covers/contact-sheet.png` in the Stage 3 review message for wording approval, then run it again without `--draft`. Name the WebP `Blog-Post-<slug>-cover-image.webp` and put it in meta `cover.source` with its `alt`.
+with the headline, pivot and tagline from the approved plan (it runs the geometry checks too: fix any FAIL, e.g. a
+tagline too wide), look at `covers/contact-sheet.png` once yourself (no separate wording round), then run it again
+without `--draft`. **Series backdrop:** search `<drafts>/*/covers/backdrop*.png` before rebuilding one (`covers.md`). Name the WebP `Blog-Post-<slug>-cover-image.webp` and put it in meta `cover.source` with its `alt`.
 
 ### Stage 6. Into Strapi (drafts)
 1. `SP push "<batch>" --dry`: per post, create or update, uploads, FAQ count, and for existing posts whether the body
@@ -297,13 +374,28 @@ which path you take in one line. Draft-only posts follow the normal writing flow
    `"prefix"` if the quote occurs twice). Quote a short phrase from inside ONE element (no tags across it; avoid
    curly apostrophes in quotes). Note the reason, not the old text: "Replaced outdated Decree 01/2021 with Decree
    168/2025". After the push: `node <skill>/scripts/strapi-notes.mjs notes <id> "<batch>/<id>.notes.json" --dry`, then
-   without `--dry`. Notes are signed with the first name in the user's profile. A wrong note: `strapi-notes.mjs
-   delete <commentId>`. Reviewer comments: `strapi-notes.mjs list <id>` (JSON with quote and message), edit, push,
-   `strapi-notes.mjs resolve <commentId>`.
+   without `--dry`. Notes carry no name. A wrong note: `strapi-notes.mjs delete <commentId>`. Reviewer comments: see
+   **Review rounds** below.
 6. **Prove live did not move:** compare each post's live `updatedAt` and title with the backup `index.json`.
 7. Hand back the preview links (`SP preview <id>`): a live post with a pending revision opens the **revision
    preview** with Current / Changes / Future tabs, changes highlighted, notes and a comment column.
 A pull-then-push with no edits reports "content unchanged".
+
+**Review rounds (1 Dec 2026).** Every draft Preview link now has the comment column too (no tabs on a draft-only
+post), so the loop is the same for new posts and revisions:
+1. The writer emails the Preview link to the reviewer (no CMS account needed). The reviewer selects text and comments;
+   the name is asked once in their browser.
+2. "There are new comments" (with or without a post named): `node <skill>/scripts/strapi-notes.mjs inbox` lists posts
+   with comments waiting on the writer; `strapi-notes.mjs list <id>` gives each `quote`, the words around it and the
+   message. A reopened comment ends with a "Follow-up from <name>:" line: that line is what is still missing.
+3. Pull, find each quote, apply the comment as written (a word-for-word fix or a looser "along the lines of": the
+   reviewer's wording says which), `spacing.mjs`, `qa.mjs`, push, audit.
+4. `strapi-notes.mjs reply <commentId> "<what changed, or why not>"` for **every** comment, one short line ("Cut to two
+   sentences and led with the fine", "Kept: the decree number is the official one"). The card shows the reply and
+   the highlight turns dashed green (addressed). **Never `resolve`**: the reviewer closes or reopens replied comments.
+5. Hand back: how many comments were addressed, any you pushed back on, and the same Preview link for round 2.
+   Publishing the post clears the board.
+Change notes on a draft-only post only when the user asks for them (`notes ... --draft`).
 
 ### Stage 7. Hand back
 One message: what changed, the draft dir(s), each post's **preview link** (`SP preview <id>`) plus its admin link,
@@ -407,9 +499,10 @@ styles and the fixed-height script. `push` turns the items into Strapi `faq[]`, 
 | `SP publish <id>...` | Publishes the named posts, only ids the editor named in the session; live in ~30 s |
 | `SP prune-media <draftDir> [name...]` | Deletes replaced media nothing references (backup first); no names = the rollback list |
 | `scripts/strapi-backup.mjs <outDir> <id>...` | Backup of live posts (published + draft JSON, live HTML, cover, `index.json`) before a revision |
-| `scripts/strapi-notes.mjs notes\|list\|resolve\|delete` | Change notes and reviewer comments on a live post's pending revision (needs `PREVIEW_SECRET`) |
+| `scripts/strapi-notes.mjs notes\|inbox\|list\|reply\|resolve\|delete` | Change notes, reviewer comments and writer replies in the preview, drafts and revisions (needs `PREVIEW_SECRET`) |
 | `scripts/research.mjs` | `queries` (real search phrasing, appends), `ranking` (top pages' titles/headings + shared phrasing: picks the keyword; `--urls` for pages from your own web search after a bot check), `search` (compact results), `fetch` (page text to a file; PDFs saved as .pdf; warns on block pages) |
 | `scripts/find-photo.mjs` | Cover photos: `search` Wikimedia Commons (free licences, credit line), `get` a validated download with brightness |
+| `scripts/shape.mjs <draft.html> [siblings...]` | Sibling shape gate: H3 density, sentence length, numbered lists, internal links, bold per section, product name-drops, opening checks, vs 2-3 live siblings in `_model/` (or the house baseline). FAIL = restructure |
 | `scripts/qa.mjs` | Draft checks: house rules + readability/flow pointers, over a draft or a whole batch folder |
 | `scripts/spacing.mjs` | Normalises spacing and upgrades the FAQ block in draft `.html` files |
 | `scripts/to-text.mjs` | Post HTML → compact Markdown: read a sibling or model post, or review a draft |
@@ -429,9 +522,17 @@ styles and the fixed-height script. `push` turns the items into Strapi `faq[]`, 
 
 ## 9. Improving this skill
 
+**Sort every piece of feedback with `references/preferences.md`** (1 Dec 2026): facts for a list (a new competitor, a
+banned source) go in at once; one edit to one post stays in `brief.md`; a taste point goes on its Watching list and
+becomes a preference only when it comes back, is said as "always/never", or is stated as policy by the editor-in-chief.
+Everyone who uses the skill teaches it the same way: log who said what (the profile name). Then:
+
 When a session teaches a lasting rule (the editor says "put this in the skill", or the same correction comes twice),
 propose the exact change in one line at the end of the hand-back and edit only after a yes. Put it where an agent will
 hit it (section 0, the matching stage, the style JSON or the playbook), dated, with the reason in a few words.
 One-off preferences for a single post stay in that batch's `brief.md`. Approved visuals and covers go into the
-gallery (`gallery-add.mjs`). Run `node <skill>/scripts/check-refs.mjs` after any edit. If the skill is shared
+gallery (`gallery-add.mjs`); work the editor turned down goes into `references/gallery/rejected/` with one README
+line on why (rebuild `rejected-sheet.png` with `contact-sheet.mjs`). **Never edit this skill on your own during a
+run**, including in a background "self-improvement" or "skill review" step some agents run after a task (one
+patched `covers.md` and `visual-craft.md` unasked on 30 Nov 2026): propose, then edit on a yes. Run `node <skill>/scripts/check-refs.mjs` after any edit. If the skill is shared
 through git, commit the change and tell the team.
