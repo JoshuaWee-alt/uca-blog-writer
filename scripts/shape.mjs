@@ -60,7 +60,7 @@ function measure(file) {
     longParas: paras.filter((p) => p.split(' ').length > 75).length,
     minBold: boldsBySection.length ? Math.min(...boldsBySection) : 0,
     emptyBoldSections: boldsBySection.filter((b) => b === 0).length,
-    opening, openingWords: opening.split(' ').filter(Boolean).length, openingBlock,
+    opening, openingWords: opening.split(' ').filter(Boolean).length, openingBlock, text: strip(body),
     products: PRODUCT_FAIL.filter((p) => new RegExp(`\\b${p}\\b`).test(strip(raw))),
     h3Text: [...body.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)].map((m) => strip(m[1])),
   };
@@ -102,7 +102,10 @@ if (d.imgs === 0) fails.push('no in-article visual');
 if (/\b\d{1,4}\/\d{4}\/[A-Z]|\bLaw No\.?|\bDecree\s+(No\.?\s*)?\d|\bCircular\s+\d/i.test(d.opening)) looks.push('opening paragraph cites a law/decree number: open on the reader\'s situation, bring the instrument in after');
 if (!/\b(you|your)\b/i.test(d.opening)) looks.push('opening paragraph never says "you/your": put the reader in the scene');
 if (d.openingWords > 70) looks.push(`opening paragraph ${d.openingWords} words: hooks in the siblings run 30-60`);
-if (/^(in today|in an era|as (ai|technology)|from \d|on \d|since \d)/i.test(d.opening)) looks.push('opening starts on a date or era line: start on a person, a moment or a cost');
+if (/^(in today|in an era|as (ai|technology))/i.test(d.opening)) looks.push('opening starts on an era line: start on the reader\'s question, a surprising fact, a claim or a moment');
+// Self-narration (2 Dec 2026, post 6636): lines that announce the structure instead of saying the point.
+const narr = (d.text.match(/[^.?!]*\b(this (guide|post|article) (sets out|explains|covers|walks|looks at)|the (list|table|chart) below (groups|shows|sets|compares|lists|breaks)|read (it|them) as an? |find yourself in (that|the|this))\b[^.?!]*[.?!]/gi) || []);
+if (narr.length) looks.push(`narrates its own structure (${narr.length}): "${narr[0].trim().slice(0, 80)}": say the point instead`);
 // Label H3s: the service H3s under "How United Consulting Can Help" may be labels; elsewhere use reader questions.
 const labelH3 = d.h3Text.filter((t) => !/\?$/.test(t));
 const labelShare = (m) => (m.h3Text.length ? m.h3Text.filter((t) => !/\?$/.test(t)).length / m.h3Text.length : 0);

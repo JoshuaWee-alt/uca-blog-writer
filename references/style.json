@@ -1,7 +1,7 @@
 {
   "name": "UCA Blog Writing Style",
-  "version": "1.2.0",
-  "last_updated": "2026-11-20",
+  "version": "1.3.0",
+  "last_updated": "2026-12-02",
   "owner": "The editor (rules); agents maintain the file",
   "applies_to": "Every blog post on unitedconsulting.asia: evergreen guides (Service Pillar programme, standalone guides), legal and regulatory explainers, and the Monday News (Week in Review). Not for service pages, memes or social captions.",
   "how_to_use": [
@@ -28,9 +28,16 @@
   },
   "core": {
     "reader": {
-      "who": "Foreign SME owners, entrepreneurs, country managers and investors with a Vietnam problem: setting up, hiring, staying compliant, or deciding whether a tool or investment is worth it. Often running a business on a budget.",
+      "who": "Foreign and local SME owners, founders, country managers and investors in Vietnam: setting up, hiring, staying compliant, growing, or weighing whether a tool, hire or investment is worth it. Often running a business on a budget.",
       "state_of_mind": "Cautious, time-poor, allergic to fluff. They know their own business but little about Vietnamese law, tax or the tool in question. Assume they are here to learn.",
-      "what_every_post_must_deliver": "What this means for you, and what to do next."
+      "what_every_post_must_deliver": "What this means for you, and what to do next.",
+      "intents": {
+        "rule": "Name the reader's intent for every post in brief.md before planning (2 Dec 2026). It decides the hook, the order and what leads; the topic alone does not. Post 6636 (tools to start a business) was asked for curious owners weighing what to use as they grow, but its opening scene and spine were compliance, because the ranking pages' gap was the law.",
+        "curious": "Browsing their options, not under pressure ('what are other companies using?', 'is an ERP worth it?'). Lead with what they gain and the trade-offs; law is one section where it binds, never the spine. Hooks: curiosity or thesis.",
+        "deciding": "Comparing options or sizing a cost. Lead with the decision and the test that settles it. Hooks: thesis or scene.",
+        "stuck": "A problem is costing them now. Lead with the fix. Hooks: scene.",
+        "must_comply": "A rule obliges them. Lead with the instrument, the date and who it hits. Hooks: stake_first."
+      }
     },
     "voice": {
       "summary": "An experienced person explaining a Vietnam business problem across the table. Plain English, calm, practical, decisive where the standard is ours, careful where the source is careful. Educative without reading like a manual. Never salesy, never lawyer-speak, never a textbook.",
@@ -40,7 +47,7 @@
         "Concrete beats abstract. Name real tasks, real numbers and real situations ('a two-person office team that spends Friday afternoons building the weekly report') instead of claims ('AI boosts efficiency').",
         "Explain like a person talking, not a manual listing steps. Say why a step matters, not just what it is.",
         "Hedge where the source hedges, decide where the standard is ours. 'For other functions, treat that as an indication of scale, not a promise.'",
-        "Trust the reader. No slogans, poster lines, rhetorical-question devices or manufactured punchlines ('Here is the thing.', 'This is where founders get burned.' are retired).",
+        "Trust the reader. No slogans, poster lines, rhetorical-question devices or manufactured punchlines ('Here is the thing.', 'This is where founders get burned.' are retired). Verbless slogan openers count too (\"Less than the fear, more than the headline.\", \"Cheap and simple, when you buy in order.\"): open the section on its plain answer instead (2 Dec 2026).",
         "Talk about laws, lists and appendices as real objects: 'Article 4 is the definition hiring teams will live with', never 'Article 4 states that'.",
         "Honest about limits: say what will not work, what takes time and what to leave until later ('Leave hosting and long-term metrics until the pilot has shown results.')."
       ]
@@ -72,7 +79,11 @@
           "lead_story": "Monday News. The week's biggest story and its numbers, in the first sentence."
         },
         "naming_the_question": "Where it helps, say the reader's question out loud right after the hook, then answer it: 'For companies staffing a Vietnam operation, the question is simple. Who needs a permit, who qualifies for an exemption, and what has to be filed before the rules change.'",
-        "avoid": "Do not spend the whole opening on the scene and push the answer into the TL;DR. Do not open with what the guide covers ('This guide explains...') before the reader knows why they should care."
+        "avoid": "Do not spend the whole opening on the scene and push the answer into the TL;DR. Do not open with what the guide covers ('This guide explains...') before the reader knows why they should care.",
+        "choose_by_intent": "Pick the hook from the reader's intent (core.reader.intents), not by habit. Scene is one option among five, not the default (2 Dec 2026).",
+        "scene_guardrails": "A scene must be a moment the reader would recognise as their own, told in one or two plain sentences. No staged inventories of props and numbers ('14 software trials open, a price list in three currencies'), and no scene that frames a curious reader as someone in trouble.",
+        "keyword_in_opening": "The main phrase belongs in the first paragraph, worded the way a person would say it. Never force it into a rhetorical question or a stiff sentence ('What are the tools to start a business here...'); a close variant in the hook and the exact phrase in the answer paragraph is fine.",
+        "second_sentence": "By the end of the second sentence the reader should want the third: a surprising fact, an honest claim, or a specific payoff they will get. A scene that only describes a situation fails this."
       },
       "headings_that_pull": {
         "rule": "No fixed formula. Use judgement. Each heading should steer the reader to a question they now have and then answer it in the section. Mix question headings, tension headings and searchable-query headings across a post.",
@@ -217,7 +228,7 @@
       "example": "**TL;DR** - AI improves productivity when it absorbs repetitive drafting, summarising, scheduling and data handling, which is where most small business workload hides. In admin, sales, human resources (HR) and operations, staff can recover several hours a week. Vietnamese businesses **already see results**, with 72% of local AI adopters reporting higher productivity. Start with one repetitive, low-risk task, keep people on review, then expand."
     },
     "note_box": {
-      "when": "Guides that state dates, deadlines, processing times or fees (setup, compliance, licences, costs, legal steps). Not on macro or opinion posts with no timelines, and not in news (27 Nov 2026).",
+      "when": "Guides that state dates, deadlines, processing times or fees (setup, compliance, licences, costs, legal steps). Not on macro or opinion posts with no timelines, and not in news (27 Nov 2026). Not for vendor or market prices alone (software, tools): one caveat line under the price table does that job (2 Dec 2026).",
       "label": "'**Note -** ' (bold label, plain hyphen, like the TL;DR).",
       "placement": "Directly below the TL;DR, nothing in between.",
       "content": "Sets expectations without blaming anyone: the figures follow the law as written, practice can differ (province, completeness of the file, extra document requests), so treat timelines as the minimum and add a buffer. 2-3 sentences.",
@@ -288,7 +299,9 @@
         "Triplet lists in prose ('faster, cheaper and smarter') used for rhythm rather than content.",
         "Opening several sections or examples with the same frame ('Picture...', 'If you run a small business...').",
         "Restating the previous section in different words.",
-        "Bare attributions with no link."
+        "Bare attributions with no link.",
+        "Narrating the post's own structure instead of saying the thing: 'This guide sets out...', 'The list below groups...', 'Read it as a menu of...', 'Find yourself in that picture', 'The 12 essentials follow, with...'. Delete the line or replace it with the point it was announcing (2 Dec 2026).",
+        "Sentences written only to carry links ('The growth tools tie back to the X and Y we provide.'). Put the link on words that already say something useful."
       ],
       "humanizer_pass": "Before any draft is called done, run the humanizer pass: the uca-blog-writer skill's scripts/ai-isms.mjs (the avoid-ai-writing detector) and its references/ai-isms.md. House formatting wins conflicts: Title Case headings, curly apostrophes, bolded internal anchors and the TL;DR block survive."
     },
@@ -332,7 +345,13 @@
         "The service section sits late (for example 'What Does an AI Consulting Firm Do?') and frames help, not deliverables.",
         "Spokes link the pillar in the opening or TL;DR; pillars link each spoke where its topic comes up."
       ],
-      "example_opening": "Supplier bills land in three inboxes, the bank feed never matches itself, and month end arrives with a pile of receipts nobody wants to read. If you run finance for a small team in Vietnam, this is where the month disappears."
+      "example_opening": "Supplier bills land in three inboxes, the bank feed never matches itself, and month end arrives with a pile of receipts nobody wants to read. If you run finance for a small team in Vietnam, this is where the month disappears.",
+      "shapes": {
+        "rule": "Pick the shape from the reader's intent and the question, and say which in the plan (2 Dec 2026). The research, links, CTAs, FAQ and checks are the same for every shape.",
+        "problem_guide": "How-to, process, cost or setup questions (the house default): plain answer, steps or rules as question H3s, worked example, decision test.",
+        "options_guide": "Tools, software, providers, models or 'what do I need to grow' questions for curious owners. Open on the question they are really asking or a surprising answer to it. Then: what changes as a company grows (stages or team sizes), the options side by side with what each is best for and its trade-off (all-in-one vs separate tools), the signs you are ready for the next step, what to skip for now, and the cost. Name several tools neutrally side by side (references/preferences.md). Law appears only where it binds a choice, in one section.",
+        "thesis_guide": "A claim worth defending ('Executive hiring in Vietnam is hard for a specific reason'): the claim, the evidence, what it means for the reader, what to do."
+      }
     },
     "legal_explainer": {
       "covers": "Investment Law series, decree breakdowns (Decree 342/2026, Decree 393/2026), business-line and licensing explainers.",
@@ -380,6 +399,7 @@
   "pre_ship_checklist": {
     "checked_by_scripts": "The skill's qa.mjs (drafts) and SP audit (Strapi) check these, so do not re-check them by reading: fix every FAIL and read every 'look' spot. FAIL: year in the title and the same year in the SEO title; SEO title at most 60 characters and no clickbait words; description 140 to 158; main search phrase in the title, first paragraph and an H2; service page linked; no self-link and no sibling twice in one section; exactly two mailto CTAs, both fully bold, closing CTA before the FAQ; FAQ of 3 to 5 with the first open; word floor; em/en dashes; exclamation marks; 'UCA' and 'our team' in prose; banned phrases; competitors; bolded external links; 'reported by' / 'according to'; old spacing. Look: paragraphs over 75 words, long sentences, 4+ item comma chains, spelled-out numbers from 10, capitals after colons, unlinked outlet attributions, repeated openers and themes, over 2,000 words.",
     "judgement": [
+      "Curiosity test: read only the title, the opening and the H2s as the reader in brief.md. Would they keep reading after two sentences? Name the one thing they learn before the first H2 that they did not know. Does the post answer what the requester asked for, in the order that reader cares about?",
       "Does the first ~100 words give the answer, not just the scene?",
       "Would a skimmer get the argument from the headings alone, and is every heading clear about its topic?",
       "Does every section answer 'how does this affect me?' without restating the story?",
@@ -396,6 +416,7 @@
     ]
   },
   "changelog": [
+    "1.3.0 (2 Dec 2026): reader intents (curious / deciding / stuck / must comply) choose the hook and the order; scene guardrails and keyword-in-opening rule; evergreen guide shapes (problem, options, thesis); bans on self-narration and link-only sentences; curiosity test first in the judgement checklist. Learned on post 6636, which passed every gate but missed the requester's angle.",
     "1.2.0 (20 Nov 2026): no 'In this guide' list, the TOC does that job; humanizer pass via ai-isms.mjs; length 1,500 to 2,000 counted without the FAQ or TOC, over when needed; pre-ship checklist split into what qa.mjs/audit check and what needs judgement; model post pointer; stale WordPress/import.ts/swap-viz lines updated for the Strapi flow. No writing rule changed.",
     "1.1.0 (17 Nov 2026): SEO rules (year in title, service-page link, FAQ accordion, never change slugs); final spacing on the Next.js site (17px paragraphs, no spacer after lists, 24px around images); mid-post CTA now fully bold; sources embedded in the sentence; diagram style; edit workflow via tools/ai-posts."
   ]
