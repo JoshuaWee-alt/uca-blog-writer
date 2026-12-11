@@ -1,18 +1,17 @@
 # Captions (Stage 8): one per post, LinkedIn and Facebook share it
 
-Rebuilt 25 Nov 2026 from editor feedback ("a bit too short, Odoo and LinkedIn have no VN emoji, hashtags too
+Rebuilt 25 Nov 2026 from Joshua's feedback ("a bit too short, Odoo and LinkedIn have no VN emoji, hashtags too
 short, the email line usually has an emoji") and the live UCA LinkedIn feed
-(https://www.linkedin.com/company/united-consulting-asia/posts/). **The published
+(https://www.linkedin.com/company/united-consulting-asia/posts/, read via Kimi WebBridge in Brave). **The published
 feed is the source of truth**: when in doubt, read the latest 3-5 posts there (read only: never like, comment, post
 or edit) and match them. Odoo (unitedconsulting.odoo.com, Social app) holds the scheduled drafts; read them only,
 never edit. One caption per post, used as-is on LinkedIn and Facebook (posted through Odoo).
 
 ## Delivery
-- Write all captions for the batch to `<batch>/captions.md`, one block each: `## <id> <title>`, then
-  `cover: <exported PNG path>` (from `export.mjs`), a blank line, and the caption exactly as posted. Show them in
-  chat as copy-friendly text blocks, never to the clipboard. **4 or more posts: offer a Word doc**
-  (`scripts/captions-docx.py <captions.md> <out.docx>`: one post per page with its cover).
-- Check them: `node <skill>/scripts/ai-isms.mjs <batch>/captions.md`. Fix every flag except `hashtag-stuff`
+- Write all captions for the batch to `<batch>\captions.md` (one `## <id> <title>` block each), then show them in
+  chat as copy-friendly text blocks. Never to the clipboard. **4+ posts: offer a Word doc** (SKILL Stage 8:
+  own docx tool first, else `scripts/captions-docx.py`; blocks may carry a `cover: <png path>` line under the heading).
+- Check them: `node <skill>\scripts\ai-isms.mjs <batch>\captions.md`. Fix every flag except `hashtag-stuff`
   (the house tag set is long by design: report it, never cut the tags).
 - Every fact, number and date comes from the post as written. No new claims, no stats the post does not carry.
 - **Blank line between every block**, bullets included: Facebook collapses single newlines. Exception, as in the
@@ -30,7 +29,7 @@ never edit. One caption per post, used as-is on LinkedIn and Facebook (posted th
 - Emoji-rich but purposeful: about 8-12, one per block heading or line. Article and news promos always open with 📰;
   only meme-style and short promos vary the opener.
 - **One idea per point block**: a heading and 1-2 short sentences about that one point; a second idea gets its own
-  block or is cut.
+  block or is cut (26 Nov 2026).
 - **The 📌 pitch line and the 📧 line are fixed house text** (copied from the live feed): use them word for word.
   The blog bans on "our team" and "Navigating" apply to post bodies, not to these two lines.
 - In captions, after a colon the next word starts with a capital letter (a URL or email has no case). This is the
@@ -66,8 +65,7 @@ Matches the live feed (e.g. "The Three-Question Test", "The Two Documents That C
     #VietnamBusiness #HCMC #FDIVietnam #MarketEntry #DoingBusinessInVietnam #TaxCompliance #UnitedConsultingAsia <3-5 topical>
 
 ## Monday News shape
-Matches the live 2, 9 and 16 Nov 2026 captions. Full contract in
-`references/caption-news.md`; in short:
+Matches the live 2, 9 and 16 Nov 2026 captions. Full contract in `references/caption-news.md`; in short:
 
     📰 Vietnam Business News: Week in Review (DD Mon YYYY)
 
@@ -92,7 +90,7 @@ Matches the live 2, 9 and 16 Nov 2026 captions. Full contract in
 
     #VietnamBusiness #HCMC #FDIVietnam #MarketEntry #TaxCompliance #UnitedConsultingAsia #DoingBusinessInVietnam <3-5 topical>
 
-Story blocks use a topic emoji each, never the coloured circles (25 Nov 2026): 💼 📅 🚢 📉 💱 ⚡ ✈️ 🏗️ 🤖. The editor's picks lead when given, else the top 3 by impact on SMEs.
+Story blocks use a topic emoji each, never the coloured circles (Joshua, 25 Nov 2026): 💼 📅 🚢 📉 💱 ⚡ ✈️ 🏗️ 🤖. Joshua's picks lead when given, else the top 3 by impact on SMEs.
 
 ## Meme-style and short promos
-Owned by the meme workflow (not part of this skill); they close with a pitch question and `📩 info@unitedconsulting.asia`.
+Owned by `uca-meme`; they close with a pitch question and `📩 info@unitedconsulting.asia`.

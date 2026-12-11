@@ -11,7 +11,8 @@
  * Unsplash or Pexels photos may be used too (their licence needs no credit); download those with your own tools.
  */
 import fs from 'node:fs';
-import { need } from '../lib/config.mjs';
+import { createRequire } from 'node:module';
+const need = (m) => createRequire('C:/Users/joshw/united-consulting-website/package.json')(m);
 
 const UA = 'uca-blog-writer/1.0 (internal blog cover tool)';
 const args = process.argv.slice(2);

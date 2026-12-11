@@ -28,13 +28,13 @@ UCA LinkedIn feed (2, 9, 16 Nov 2026 editions, read 25 Nov 2026). General captio
 
     #VietnamBusiness #HCMC #FDIVietnam #MarketEntry #TaxCompliance #UnitedConsultingAsia #DoingBusinessInVietnam <3-5 topical>
 
-## Rules (25 Nov 2026, and the caption canon)
+## Rules (Joshua, 25 Nov 2026, and the caption canon)
 - About 150-250 words before the hashtags. A 3-line card is too short.
 - **Never 🇻🇳** or any flag: Odoo and LinkedIn do not render it. The opener is always 📰.
 - The email line always has its emoji (`📧`), after the 📌 pitch line, with one blank line between.
 - 10-12 hashtags: the 7 fixed tags, then 3-5 topical ones. The ai-isms `hashtag-stuff` flag is accepted.
-- Story blocks: the editor's picks when given, else the top 3 of the SME-first order. **A topic emoji per story, never
-  the coloured circles** (25 Nov 2026: the 🟢 🔵 ⚪ version is "too boring"): 💼 tax and company, 📅 dates and
+- Story blocks: Joshua's picks when given, else the top 3 of the SME-first order. **A topic emoji per story, never
+  the coloured circles** (Joshua, 25 Nov 2026: the 🟢 🔵 ⚪ version is "too boring"): 💼 tax and company, 📅 dates and
   holidays, 🚢 trade and exports, 📉 markets, 💱 currency, ⚡ energy, ✈️ airports, 🏗️ projects, 🤖 AI and chips.
 - Every fact and date exactly as in the post. No em or en dashes, no exclamation marks, British English, "in Vietnam".
 - Deliver in chat only, never to the clipboard. If the post is still a draft, say the link works once it is live.

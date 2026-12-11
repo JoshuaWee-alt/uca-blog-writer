@@ -30,4 +30,4 @@ Law on Investment (check which version is in force), Decree 31/2021 (market acce
 
 ## United Consulting corpus (internal cross-link targets)
 
-`SP list <regex>` lists the current posts (live or draft) for sibling links.
+`SP list <regex>` gives the current post set (company structure, share transfers, industrial parks, factory costs, retail entry, hiring, Law on Investment overview, common-mistakes post) — link these alongside series siblings.

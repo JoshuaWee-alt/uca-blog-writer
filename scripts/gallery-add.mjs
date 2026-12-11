@@ -8,9 +8,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { SKILL, need } from '../lib/config.mjs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
-const sharp = need('sharp');
+const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const WEB = process.env.UCA_WEB_REPO || 'C:/Users/joshw/united-consulting-website';
+let sharp;
+try { sharp = createRequire(path.join(SKILL, 'package.json'))('sharp'); } catch { sharp = createRequire(path.join(WEB, 'package.json'))('sharp'); }
 const G = path.join(SKILL, 'references', 'gallery');
 const [kind, src, name, html] = process.argv.slice(2);
 
@@ -50,7 +54,7 @@ if (kind === 'cover') {
   fs.mkdirSync(path.join(G, 'visuals'), { recursive: true });
   const out = path.join(G, 'visuals', `${name}.webp`);
   await sharp(src).resize({ width: 1226, withoutEnlargement: true }).webp({ quality: 90 }).toFile(out);
-  if (html) fs.writeFileSync(path.join(G, 'visuals', `${name}.html`), fs.readFileSync(html, 'utf8').replace(/file:\/\/\/[^"']*?\/uca-blog-[a-z-]+\/(templates|assets)\//g, '{{SKILL}}/$1/'));
+  if (html) fs.copyFileSync(html, path.join(G, 'visuals', `${name}.html`));
   console.log('visual ->', out, html ? '(+ source)' : '');
 } else if (kind === 'sheets') {
   await sheet(path.join(G, 'covers'), path.join(G, 'covers-sheet.jpg'), 4, 400);

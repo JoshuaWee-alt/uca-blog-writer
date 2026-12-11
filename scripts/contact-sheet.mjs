@@ -1,18 +1,17 @@
 /**
  * Combine several images into ONE labelled sheet, so an agent looks at one picture instead of many.
- *   node <skill>/scripts/contact-sheet.mjs <out.png> <img1> <img2> ... [--cols 3] [--width 600]
- * Uses sharp from this skill (npm install).
+ *   node C:\Users\joshw\.agents\skills\uca-blog-strapi\scripts\contact-sheet.mjs <out.png> <img1> <img2> ... [--cols 3] [--width 600]
+ * Uses sharp from the website repo.
  */
 import path from 'node:path';
-import { need } from '../lib/config.mjs';
+import { createRequire } from 'node:module';
 
-const sharp = need('sharp');
+const sharp = createRequire('C:/Users/joshw/united-consulting-website/package.json')('sharp');
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); if (i < 0) return d; const v = Number(args[i + 1]); args.splice(i, 2); return v; };
 let cols = opt("--cols", 3); const cellW = opt('--width', 600);
 const [out, ...imgs] = args;
 if (!out || !imgs.length) throw new Error('usage: contact-sheet.mjs <out.png> <img...> [--cols 3] [--width 600]');
-
 const label = 28, pad = 12;
 const cells = (await Promise.all(imgs.map(async (f) => {
   try {
@@ -21,7 +20,7 @@ const cells = (await Promise.all(imgs.map(async (f) => {
     return { f, buf, h: height };
   } catch (e) { console.log(`SKIPPED ${f}: not a readable image (${e.message.split('\n')[0]}). Re-download or delete it.`); return null; }
 }))).filter(Boolean);
-if (!cells.length) throw new Error("no readable images");
+if (!cells.length) throw new Error('no readable images');
 cols = Math.min(cols, cells.length);
 const rows = Math.ceil(cells.length / cols);
 const rowH = [...Array(rows)].map((_, r) => Math.max(...cells.slice(r * cols, r * cols + cols).map((c) => c.h)) + label + pad);

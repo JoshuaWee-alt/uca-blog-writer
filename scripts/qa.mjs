@@ -1,6 +1,6 @@
 /**
  * Check DRAFT posts before import: house rules (same as audit.mjs) plus readability and flow signals.
- *   node <skill>/scripts/qa.mjs <dir> [dir...]
+ *   node C:\Users\joshw\.agents\skills\uca-blog-strapi\scripts\qa.mjs <dir> [dir...]
  * A dir is a draft folder holding <id>.html + <id>.meta.json, or a batch folder whose subfolders do.
  * Prints one compact block per post. Exit code 1 if any house rule fails.
  * The flow notes are pointers for the reader gate (Playbook section 4), not verdicts.

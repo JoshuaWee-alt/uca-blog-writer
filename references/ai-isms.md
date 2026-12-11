@@ -1,6 +1,6 @@
 # AI-isms pass (the humanizer step, compact)
 
-Distilled on 20 Nov 2026 from the `avoid-ai-writing` skill (conorbronsdon/avoid-ai-writing, MIT; detector vendored in `vendor/`,
+Distilled on 20 Nov 2026 from the `avoid-ai-writing` skill (`C:\Users\joshw\.agents\skills\avoid-ai-writing\SKILL.md`,
 33 KB) so blog sessions do not load it. Its detector does the pattern work:
 
     node <skill>\scripts\ai-isms.mjs <batchFolder>
@@ -8,7 +8,7 @@ Distilled on 20 Nov 2026 from the `avoid-ai-writing` skill (conorbronsdon/avoid-
 That flags word-list hits (delve, robust, seamless, testament to...), filler, transitions (Moreover, Furthermore),
 copula avoidance ("serves as"), vague attributions ("Experts believe") and the sentences where hits cluster.
 House posts score about 1 ("Minimal AI signals"; model post 5792). Fix every flag at its spot. Load the full
-skill only if a post still scores above ~10 after fixes, or the editor asks for a full audit.
+skill only if a post still scores above ~10 after fixes, or Joshua asks for a full audit.
 
 ## What the detector cannot see (check while reading, in the Stage 3 judgement pass)
 - **Synonym cycling**: the same thing called three names in one paragraph to avoid repetition. Pick one name.

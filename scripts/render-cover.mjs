@@ -1,6 +1,6 @@
 /**
  * Render UCA blog covers from the house template, then check them and make one contact sheet.
- *   node <skill>/scripts/render-cover.mjs <covers.json> <outDir> [--draft]
+ *   node C:\Users\joshw\.agents\skills\uca-blog-strapi\scripts\render-cover.mjs <covers.json> <outDir> [--draft]
  *
  * covers.json = [{ "name": "work-permit-2026", "photo": "C:/.../backdrop.jpg", "tag": "BUSINESS INSIGHTS",
  *                  "headline": "WORK PERMITS IN *VIETNAM*|WHAT CHANGES IN 2026", "tagline": "One line, max ~760px",
@@ -8,21 +8,24 @@
  *   headline: "|" = line break, *word* = the green highlight box (one per headline). Uppercase is applied by the template.
  * Writes <outDir>/<name>.png + .jpg (1200x675, JPEG q90), <name>@2x.png (master), and contact-sheet.png.
  * Runs check_cover.py over ALL masters in one call (series identity). --draft skips the checks (quick wording drafts).
- * Uses playwright-core + sharp from this skill (npm install); Edge or Chrome as the browser; one temp profile, removed in finally.
+ * Uses playwright-core + sharp from the website repo; Edge or Chrome as the browser; one temp profile, removed in finally.
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { SKILL, need, browserPath, env } from '../lib/config.mjs';
-const { chromium } = need('playwright-core');
-const sharp = need('sharp');
+const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REPO = 'C:/Users/joshw/united-consulting-website';
+const req = createRequire(path.join(REPO, 'package.json'));
+const { chromium } = req('playwright-core');
+const sharp = req('sharp');
 
 const [specFile, outDir, flag] = process.argv.slice(2);
 if (!specFile || !outDir) throw new Error('usage: render-cover.mjs <covers.json> <outDir> [--draft]');
-const covers = JSON.parse(fs.readFileSync(specFile, 'utf8').replace(/^\uFEFF/, ''));
+const covers = JSON.parse(fs.readFileSync(specFile, 'utf8'));
 const template = fs.readFileSync(path.join(SKILL, 'templates/cover-template.html'), 'utf8');
 const logo = path.join(SKILL, 'assets/uca-logo-horizontal.png');
 if (!fs.existsSync(logo)) throw new Error('logo missing: ' + logo);
@@ -30,7 +33,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const src = (p) => (/^https?:/.test(p) ? p : pathToFileURL(path.resolve(path.dirname(specFile), p)).href);
 fs.mkdirSync(outDir, { recursive: true });
 
-const EDGE = browserPath();
+const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find((p) => fs.existsSync(p));
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'uca-cover-'));
 const masters = [];
 let ctx;
@@ -78,7 +81,7 @@ execFileSync(process.execPath, [path.join(SKILL, 'scripts/contact-sheet.mjs'), p
 // (pilot 26 Nov 2026: an approved tagline failed the final render)
 if (flag === '--draft') console.log('\nDRAFT CHECK (fix any FAIL before showing the wording for approval):');
 try {
-  const outp = execFileSync(env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), [path.join(SKILL, 'scripts/check_cover.py'), ...masters], { encoding: 'utf8' });
+  const outp = execFileSync(process.env.PYTHON || 'python', [path.join(SKILL, 'scripts/check_cover.py'), ...masters], { encoding: 'utf8' });
   const lines = outp.split('\n');
   console.log(lines.filter((l) => /FAIL|DIFFER|ALL CHECKS|series identity|UNIFORM|IDENTICAL/.test(l)).join('\n'));
 } catch (e) { console.log(((e.stdout || '') + (e.stderr || '')).split('\n').filter((l) => /FAIL|DIFFER|ALL CHECKS|Error|error/.test(l)).join('\n')); process.exitCode = 1; }

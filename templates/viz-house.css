@@ -1,10 +1,10 @@
-/* UCA in-article visual house style (20 Nov 2026), adapted from the kick-off plan PDF the editor picked
+/* UCA in-article visual house style (20 Nov 2026), adapted from the kick-off plan PDF Joshua liked
    (reference: <skill>/references/design-reference-kickoff-plan.pdf). Link it from visuals/src/*.html with
-   <link rel="stylesheet" href="{{SKILL}}/templates/viz-house.css">  (render-viz.mjs resolves {{SKILL}})
+   <link rel="stylesheet" href="file:///C:/Users/joshw/.agents/skills/uca-blog-strapi/templates/viz-house.css">
    plus the Google Fonts link for Poppins 500/600/700 and Roboto 400/500/700.
    Take the LANGUAGE (type pairing, eyebrow labels, numbered steps on a rule, tinted callouts, navy takeaway band,
    label/value rows). The layout of each visual is designed fresh for its content: never copy a fixed layout. */
-/* 20 Nov 2026 (editor): colours deepened for contrast; pale tints read washed out. Vary tints per visual when it helps. */
+/* 20 Nov 2026 (Joshua): colours deepened for contrast; pale tints read washed out. Vary tints per visual when it helps. */
 :root{--navy:#0f2a52;--blue:#004bac;--deep:#003a86;--green:#24703a;--ink:#141c29;--body:#2e3a4c;--muted:#56616f;
   --rule:#cdd9ea;--tint:#dfe9f7;--gtint:#d2e8d8;--gline:#b5d6bf;--page:#f3f6fb}
 *{margin:0;padding:0;box-sizing:border-box}

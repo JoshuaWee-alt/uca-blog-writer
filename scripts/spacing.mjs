@@ -1,6 +1,6 @@
 /**
  * Even out block spacing and upgrade the FAQ accordion in the AI post work files.
- *   node <skill>/scripts/spacing.mjs <draftDir|batchDir>
+ *   node tools/ai-posts/spacing.mjs <postsWorkDir>
  * Spacing: paragraphs and lists 17px apart; no spacer after a list or before a paragraph
  * (gap above and below a list is the same); figures 24px above and below with no spacers;
  * every section break before a heading is 35px (17 + 18 spacer, or 24 + 11 after a figure);
@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const [dir] = process.argv.slice(2);
-if (!dir) throw new Error('usage: node <skill>/scripts/spacing.mjs <draftDir|batchDir>');
+if (!dir) throw new Error('usage: node tools/ai-posts/spacing.mjs <postsWorkDir>');
 
 const SPACER = (h) => `<div style="height: ${h}px; margin: 0;" aria-hidden="true" class="wp-block-spacer"></div>`;
 const SPACER_RE = /<div style="height: \d+px; margin: 0;" aria-hidden="true" class="wp-block-spacer"><\/div>/g;

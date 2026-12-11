@@ -1,6 +1,6 @@
 # Covers: the UCA house system
 
-Ported 18 Nov 2026 from the earlier `ucablog-cover` skill (newest copy, 17 Nov), WordPress steps removed. Render with `scripts/render-cover.mjs`; the template, logo and checker live in this skill folder.
+Ported 18 Nov 2026 from the Hermes `ucablog-cover` skill (newest copy, 17 Nov), WordPress steps removed. Render with `scripts/render-cover.mjs`; the template, logo and checker live in this skill folder.
 
 Generate blog cover images for unitedconsulting.asia in the established house system: 1200x675, fixed element positions, official uCA logo and brand colors, no side frame. The backdrop photo and the category tag text are PER-BLOG inputs and are never fixed by this skill. Verified over the SGVN cover series (posts 4404-4406).
 
@@ -40,7 +40,7 @@ variant below.
 ## Inputs (collect before building)
 
 1. `SERIES?` - yes/no. If yes (or "part of the same series"), every cover in the set shares one backdrop and pixel-identical positions.
-2. Backdrop photo (per blog; if a series is already live, reuse the series backdrop exactly). Find the series backdrop before anything else: search the drafts folders for the series' earlier batches (`<drafts>/*/covers/backdrop*.png`, the batch named in the series notes or `brief.md`). Post 6635 (30 Nov 2026) shipped a lookalike rebuild while the real file sat in an older batch. Only if it is truly missing from disk (generated treatments leave no photo to search for), rebuild the treatment to its description below and the approved gallery covers, and flag the rebuild as an open question at the review so the original can be swapped in; never substitute a photo for a series cover.
+2. Backdrop photo (per blog; if a series is already live, reuse the series backdrop exactly). Find the series backdrop before anything else: search the drafts folders for the series' earlier batches (`<drafts>/*/covers/backdrop*.png`, the batch named in the series Context; the AI series backdrop is `C:\Users\joshw\OneDrive\Desktop\United Consulting\Blogs\Drafts\2026-11-19-ai-series-headings\covers\backdrop.png`; drafts live in BOTH that OneDrive Drafts folder and `C:\Users\joshw\UCA Blogs\Drafts`). Post 6635 (30 Nov 2026) shipped a lookalike rebuild while the real file sat in an older batch. Only if it is truly missing from disk (generated treatments leave no photo to search for), rebuild the treatment to its description below and the approved gallery covers, and flag the rebuild as an open question at the review so the original can be swapped in; never substitute a photo for a series cover.
 3. Category tag text (e.g. BUSINESS INSIGHTS, NEWS UPDATES) - varies per blog family. Known values: News = `NEWS UPDATES` (blue chip), AI series = `ARTIFICIAL INTELLIGENCE`. For any other family, read its chip off the approved covers in `references/gallery/covers/`, never from memory.
 4. Headline - uppercase, max 2 lines, widest line must stay under 750px at 62px Oswald.
 5. One pivot word/phrase per headline for the green highlight box.

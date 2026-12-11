@@ -2,7 +2,7 @@
  * Draft or pulled post HTML -> compact Markdown, so an agent can read a whole post (as a model or for review)
  * at a fraction of the HTML's tokens. Keeps headings, lists, bold, links and the FAQ questions/answers;
  * drops spacers, inline styles, the FAQ <style>/<script> and the TOC.
- *   node <skill>/scripts/to-text.mjs <id.html> [out.md]
+ *   node C:\Users\joshw\.agents\skills\uca-blog-strapi\scripts\to-text.mjs <id.html> [out.md]
  * Also importable: import { toText } from './to-text.mjs'.
  */
 import fs from 'node:fs';
