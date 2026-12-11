@@ -345,7 +345,7 @@ watermark, no faces as the subject. Record source, licence and credit in `brief.
 cover (`covers.md` "Credit"). Write `covers.json`, run `node <skill>/scripts/render-cover.mjs covers.json covers --draft`
 with the headline, pivot and tagline from the approved plan (it runs the geometry checks too: fix any FAIL, e.g. a
 tagline too wide), look at `covers/contact-sheet.png` once yourself (no separate wording round), then run it again
-without `--draft`. **Series backdrop:** search `<drafts>/*/covers/backdrop*.png` before rebuilding one (`covers.md`). Name the WebP `Blog-Post-<slug>-cover-image.webp` and put it in meta `cover.source` with its `alt`.
+without `--draft`. **Series backdrop:** search `<drafts>/*/covers/backdrop*.png` before rebuilding one (`covers.md`). Name the JPEG `Blog-Post-<slug>-cover-image.jpg` and put it in meta `cover.source` with its `alt`.
 
 ### Stage 6. Into Strapi (drafts)
 1. `SP push "<batch>" --dry`: per post, create or update, uploads, FAQ count, and for existing posts whether the body
@@ -429,7 +429,7 @@ Cost is driven by the number of agent steps and by how much context is re-sent. 
   "postType": "evergreen_guide", "series": "AI", "postDate": "2026-11-23T09:00:00+07:00",
   "authorId": 11, "categoryIds": [1], "tagIds": [],
   "excerpt": "", "cardExcerpt": "", "servicePagePath": "/our-services/<page>/",
-  "cover": { "source": "../covers/Blog-Post-<slug>-cover-image.webp", "alt": "..." } }
+  "cover": { "source": "../covers/Blog-Post-<slug>-cover-image.jpg", "alt": "..." } }
 ```
 - `postType`: `evergreen_guide`, `service_pillar`, `legal_explainer`, `standalone`, `monday_news`.
 - `authorId`: a Strapi author legacyId from `SP authors`. Category 1 is the blog. Ids refer to Strapi `legacyId`;

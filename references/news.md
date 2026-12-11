@@ -145,9 +145,9 @@ show and why, e.g. "a timeline of when the new laws start"). Build it only on th
 
 `node <skill>/scripts/render-news-cover.mjs "<batch>" <slug> "Week of 16–22 November 2026"`: the canon news cover
 (`templates/news-cover.html`, HCMC skyline, blue NEWS UPDATES chip, Oswald headline with the green REVIEW box) with
-only the date line changed; 2x render, PIL Lanczos to 1200x675, WebP q92, `check_cover.py` against
+only the date line changed; 2x render, PIL Lanczos to 1200x675, JPEG q90, `check_cover.py` against
 `assets/canon-cover@2x.png` must print ALL CHECKS PASS. Meta: `cover.source` =
-`../covers/Blog-Post-<slug>-cover-image.webp`, alt `Vietnam Business News: Week in Review (DD Mon YYYY) cover image`.
+`../covers/Blog-Post-<slug>-cover-image.jpg`, alt `Vietnam Business News: Week in Review (DD Mon YYYY) cover image`.
 A new photo or design only when the editor asks (`references/covers.md`, news variant).
 
 ## 7. Checks, Strapi, hand-off

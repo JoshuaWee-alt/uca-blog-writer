@@ -1,9 +1,9 @@
 /**
  * Monday News cover: the canon news cover with only the date line changed.
  *   node <skill>/scripts/render-news-cover.mjs <batch> <slug> "Week of 16–22 November 2026"
- * Writes <batch>/covers/Blog-Post-<slug>-cover-image(.png|.webp|@2x.png) from templates/news-cover.html
+ * Writes <batch>/covers/Blog-Post-<slug>-cover-image(.png|.jpg|@2x.png) from templates/news-cover.html
  * (Oswald headline, HCMC skyline, logo plate, blue NEWS UPDATES chip). 2x render in Edge or Chrome, Lanczos down to 1200x675
- * with Python PIL (matches the canon anti-aliasing), WebP q92, then check_cover.py against assets/canon-cover@2x.png
+ * with Python PIL (matches the canon anti-aliasing), JPEG q90, then check_cover.py against assets/canon-cover@2x.png
  * (series identity). One temp browser profile, removed in finally.
  */
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
@@ -35,7 +35,7 @@ try {
   if (!st.imgs || !st.oswald) throw new Error('image or Oswald font failed to load: ' + JSON.stringify(st));
   await page.screenshot({ path: base + '@2x.png' });
 } finally { if (ctx) await ctx.close(); fs.rmSync(profile, { recursive: true, force: true }); }
-execFileSync(PY, ['-c', `from PIL import Image\nm=Image.open(r'${base}@2x.png').convert('RGB').resize((1200,675),Image.LANCZOS)\nm.save(r'${base}.png')\nm.save(r'${base}.webp',quality=92)`], { stdio: 'inherit' });
+execFileSync(PY, ['-c', `from PIL import Image\nm=Image.open(r'${base}@2x.png').convert('RGB').resize((1200,675),Image.LANCZOS)\nm.save(r'${base}.png')\nm.save(r'${base}.jpg',quality=90,optimize=True,progressive=True)`], { stdio: 'inherit' });
 const out = execFileSync(PY, [path.join(BASE, 'scripts/check_cover.py'), base + '@2x.png', path.join(SKILL, 'assets/canon-cover@2x.png')], { encoding: 'utf8' });
 console.log(out.split('\n').slice(-12).join('\n'));
-console.log('cover:', base + '.webp');
+console.log('cover:', base + '.jpg');

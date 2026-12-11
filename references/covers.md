@@ -52,7 +52,7 @@ If the blog is retitled, the cover headline and tagline follow the new title (re
 
 ### Canvas and export
 - Canvas 1200x675. Render at deviceScaleFactor 2 (2400x1350), downscale to 1200x675.
-- Site upload: WebP quality 92. Handoff/archive: PNG at 1200x675.
+- Site upload: JPEG quality 90 (since 8 Dec 2026: LinkedIn/Odoo link cards show no picture for WebP covers). In-article visuals stay WebP. Handoff/archive: PNG at 1200x675.
 - Full-bleed photo to every edge. Zero white/near-white pixels in any 20px edge band.
 
 ### Crop-safe zone (measured off the live theme)
@@ -105,9 +105,9 @@ The weekly news round-up family deliberately breaks two defaults for "more flare
 2. Acquire each backdrop; check watermark and licence; record attribution beside the photo. Completion: clean photo, attribution recorded.
 3. Write `covers.json` in the batch folder (format in the header of `scripts/render-cover.mjs`): `headline` uses `|` for the line break and `*pivot*` for the green box; extra CSS (news variant, per-photo filter or scrim) goes in `css`.
 4. DRAFT stage: `node <skill>/scripts/render-cover.mjs covers.json covers --draft`, then look at `covers/contact-sheet.png` ONCE yourself; the wording was approved in the plan (1 Dec 2026: one stop only), so fix any FAIL and go on.
-5. FINAL stage (after approval): run it again without `--draft`. It renders 2x masters, exports 1200x675 PNG + WebP q92, asserts fonts and images loaded, and runs `check_cover.py` over ALL covers in one call. Completion: ALL CHECKS PASS.
+5. FINAL stage (after approval): run it again without `--draft`. It renders 2x masters, exports 1200x675 PNG + JPEG q90, asserts fonts and images loaded, and runs `check_cover.py` over ALL covers in one call. Completion: ALL CHECKS PASS.
 6. Crop check when a new treatment is introduced: simulate post `crop=2400:1105:0:122`, card `crop=2153:1350:123:0`, related `crop=1958:1350:221:0` with ffmpeg on the @2x master and confirm everything stays visible and the headline reads at 300x169.
-7. Name the WebP `Blog-Post-<slug>-cover-image.webp` and set it as `cover.source` (with `alt`) in `<id>.meta.json`; `SP push` uploads it. A replacement cover gets a NEW file name (uploads are matched by name).
+7. Name the JPEG `Blog-Post-<slug>-cover-image.jpg` and set it as `cover.source` (with `alt`) in `<id>.meta.json`; `SP push` uploads it. A replacement cover gets a NEW file name (uploads are matched by name).
 
 ## Pitfalls
 

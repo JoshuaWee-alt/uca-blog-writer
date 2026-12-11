@@ -6,7 +6,7 @@
  *                  "headline": "WORK PERMITS IN *VIETNAM*|WHAT CHANGES IN 2026", "tagline": "One line, max ~760px",
  *                  "css": "optional extra CSS, e.g. the news variant or a per-photo .photo filter" }, ...]
  *   headline: "|" = line break, *word* = the green highlight box (one per headline). Uppercase is applied by the template.
- * Writes <outDir>/<name>.png + .webp (1200x675, WebP q92), <name>@2x.png (master), and contact-sheet.png.
+ * Writes <outDir>/<name>.png + .jpg (1200x675, JPEG q90), <name>@2x.png (master), and contact-sheet.png.
  * Runs check_cover.py over ALL masters in one call (series identity). --draft skips the checks (quick wording drafts).
  * Uses playwright-core + sharp from this skill (npm install); Edge or Chrome as the browser; one temp profile, removed in finally.
  */
@@ -62,7 +62,7 @@ try {
     await page.screenshot({ path: master, clip: { x: 0, y: 0, width: 1200, height: 675 } });
     const img = sharp(master).resize(1200, 675, { kernel: 'lanczos3' });
     await img.clone().png().toFile(path.join(outDir, `${c.name}.png`));
-    await img.clone().webp({ quality: 92 }).toFile(path.join(outDir, `${c.name}.webp`));
+    await img.clone().jpeg({ quality: 90, mozjpeg: true }).toFile(path.join(outDir, `${c.name}.jpg`));
     masters.push(master);
     console.log(`${c.name}: rendered`);
   }
